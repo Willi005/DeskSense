@@ -7,12 +7,12 @@ export default function NotConfigured({ onConfigure, message }) {
       index="00"
       title="DISPOSITIVO DESCONECTADO"
       statusText="OFFLINE"
-      statusDot="#FF5252"
+      statusDot="#E52E2E"
       hover={false}
       className="mx-auto mt-12 flex max-w-lg flex-col items-center p-8 text-center"
     >
-      <div className="flex h-14 w-14 items-center justify-center rounded-sm bg-accent/20">
-        <Icon name="wifi-off" className="h-7 w-7 text-accent" />
+      <div className="flex h-14 w-14 items-center justify-center rounded-sm border border-white/10 bg-white/5">
+        <Icon name="wifi-off" className="h-7 w-7 text-white/80" />
       </div>
       <h2 className="mt-4 font-mono text-base font-bold uppercase tracking-wider text-white">
         Conexión Requerida

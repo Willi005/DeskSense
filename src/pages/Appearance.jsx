@@ -140,34 +140,6 @@ export default function Appearance() {
           // Los módulos desactivados conservan sus últimas lecturas en el chasis, se omiten del cálculo de confort y no generan alertas automáticas.
         </p>
       </section>
-
-      {/* Sección secundaria: Arquitectura visual Nothing OS */}
-      <section className="space-y-3 pt-2">
-        <div className="border-b border-white/[0.08] pb-2 font-mono">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-white/70">
-            // ARQUITECTURA VISUAL NOTHING (R)
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
-          <div className="rounded-sm border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
-            <span className="text-[10px] text-white/40 uppercase tracking-wider">CHASIS</span>
-            <p className="font-bold text-white">NEGRO PURO (#000000)</p>
-          </div>
-          <div className="rounded-sm border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
-            <span className="text-[10px] text-white/40 uppercase tracking-wider">PANELES</span>
-            <p className="font-bold text-white">CRISTAL AHUMADO (#0C0D10)</p>
-          </div>
-          <div className="rounded-sm border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
-            <span className="text-[10px] text-white/40 uppercase tracking-wider">INTERFAZ GLYPH</span>
-            <p className="font-bold text-white">LED BLANCO (#FFFFFF)</p>
-          </div>
-          <div className="rounded-sm border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
-            <span className="text-[10px] text-white/40 uppercase tracking-wider">NOTHING RED DOT</span>
-            <p className="font-bold text-nothing-red">TELEMETRÍA (#E52E2E)</p>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

@@ -36,7 +36,7 @@ export default function TitleBar() {
           src={logoDark}
           alt="DeskSense"
           draggable={false}
-          className="h-5 w-5 shrink-0 rounded-[5px] ring-1 ring-white/10"
+          className="h-5 w-5 shrink-0 rounded-sm ring-1 ring-white/20"
         />
         <div className="flex items-center gap-2 font-mono">
           <span className="font-ndot text-xs font-bold tracking-wider text-white">

@@ -108,7 +108,7 @@ function SensorCard({
               color={level.color}
               className="mb-1.5 w-full shrink-0"
             />
-            <div className="flex min-h-[40px] flex-1 items-center justify-center overflow-hidden">
+            <div className="flex min-h-[48px] flex-1 items-center justify-center overflow-hidden">
               <MiniChart
                 data={history}
                 color={level.color}

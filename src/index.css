@@ -113,9 +113,6 @@
   .led-glow-red {
     filter: drop-shadow(0 0 5px rgba(229, 46, 46, 0.85));
   }
-  .led-glow-green {
-    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
-  }
   .led-glow-white {
     filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
   }
@@ -185,8 +182,8 @@
 
 /* Superficies oscuras puntuales (tooltip de gráficos, dropdown del selector de
    modelo): en claro pasan a un panel blanco translúcido. */
-[data-theme='light'] .bg-\[\#0d111c\]\/85,
-[data-theme='light'] .bg-\[\#0d111c\]\/95 {
+[data-theme='light'] .bg-\[\#0C0D10\],
+[data-theme='light'] .bg-\[\#0C0D10\]\/95 {
   background-color: rgb(255 255 255 / 0.92);
 }
 

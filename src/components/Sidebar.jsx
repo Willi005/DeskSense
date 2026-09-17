@@ -1,23 +1,21 @@
-import Icon from './Icon'
-
 const NAV = [
-  { id: 'dashboard', index: '01', label: 'Dashboard', icon: 'dashboard' },
-  { id: 'history', index: '02', label: 'Historial', icon: 'history' },
-  { id: 'tasks', index: '03', label: 'Tareas', icon: 'check-square' },
-  { id: 'reports', index: '04', label: 'Reportes', icon: 'bar-chart' },
-  { id: 'assistant', index: '05', label: 'Asistente', icon: 'sparkles' },
-  { id: 'appearance', index: '06', label: 'Apariencia', icon: 'palette' },
-  { id: 'settings', index: '07', label: 'Ajustes', icon: 'settings' },
+  { id: 'dashboard', index: '01', label: 'Dashboard' },
+  { id: 'history', index: '02', label: 'Historial' },
+  { id: 'tasks', index: '03', label: 'Tareas' },
+  { id: 'reports', index: '04', label: 'Reportes' },
+  { id: 'assistant', index: '05', label: 'Asistente' },
+  { id: 'appearance', index: '06', label: 'Apariencia' },
+  { id: 'settings', index: '07', label: 'Ajustes' },
 ]
 
 export default function Sidebar({ current, onNavigate }) {
   return (
-    <aside className="flex w-[72px] shrink-0 flex-col items-center gap-2 border-r border-white/[0.06] bg-[#000000]/80 py-4 backdrop-blur-md lg:w-56 lg:items-stretch lg:px-3">
-      <div className="hidden px-2 pb-2 font-mono text-[10px] tracking-widest text-white/30 uppercase lg:block">
+    <aside className="flex w-[72px] shrink-0 flex-col items-center gap-2 border-r border-white/[0.06] bg-[#000000]/80 py-4 backdrop-blur-md lg:w-56 lg:items-stretch lg:px-4">
+      <div className="hidden px-2 pb-3 font-mono text-[10px] tracking-widest text-white/30 uppercase lg:block">
         // NOTHING OS // RACK
       </div>
 
-      <nav className="flex flex-1 flex-col gap-1.5">
+      <nav className="flex flex-1 flex-col gap-2">
         {NAV.map((item) => {
           const active = current === item.id
           return (
@@ -25,28 +23,28 @@ export default function Sidebar({ current, onNavigate }) {
               key={item.id}
               onClick={() => onNavigate(item.id)}
               aria-current={active ? 'page' : undefined}
-              className={`group relative flex items-center gap-3 rounded-sm px-3 py-2.5 font-mono transition-all duration-150 lg:px-3.5 ${
-                active
-                  ? 'border border-white/30 bg-white/10 text-white'
-                  : 'tactile-btn text-white/45 hover:text-white/90'
+              className={`group relative flex items-center justify-center gap-3 px-2 py-2 font-mono transition-colors duration-150 lg:justify-start ${
+                active ? 'text-white' : 'text-white/40 hover:text-white/80'
               }`}
             >
-              {/* Micro-segmento Glyph activo en blanco puro */}
+              {/* Indicador lineal sutil Nothing para ítem activo */}
               {active && (
-                <span className="absolute left-1 top-1/2 h-3.5 w-1 -translate-y-1/2 rounded-full bg-white led-glow-glyph hidden lg:block" />
+                <span className="absolute left-0 top-1/2 h-3.5 w-0.5 -translate-y-1/2 rounded-full bg-white led-glow-glyph hidden lg:block" />
               )}
 
-              <span className={`font-ndot text-xs font-bold ${active ? 'text-white' : 'text-white/30 group-hover:text-white/60'}`}>
+              <span
+                className={`font-ndot text-xs font-bold transition-colors ${
+                  active ? 'text-white' : 'text-white/30 group-hover:text-white/60'
+                }`}
+              >
                 {item.index}
               </span>
 
-              <Icon
-                name={item.icon}
-                className={`h-4 w-4 shrink-0 transition-colors ${
-                  active ? 'text-white' : 'text-white/45 group-hover:text-white/80'
+              <span
+                className={`hidden text-xs tracking-wider uppercase transition-colors lg:inline ${
+                  active ? 'font-bold text-white' : 'font-medium text-white/40 group-hover:text-white/80'
                 }`}
-              />
-              <span className="hidden text-xs font-medium tracking-wide uppercase lg:inline">
+              >
                 {item.label}
               </span>
             </button>

@@ -17,13 +17,13 @@ function TaskItem({ task, onToggle, onEdit, onRemove }) {
       <button
         onClick={() => onToggle(task.id)}
         aria-label={done ? 'Marcar como pendiente' : 'Marcar como completada'}
-        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-sm border transition-all ${
+        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all ${
           done
-            ? 'border-status-good/60 bg-[#101A15] shadow-[0_0_8px_rgba(16,185,129,0.35)]'
-            : 'border-white/15 bg-[#0F1013] hover:border-white/35'
+            ? 'border-white bg-white text-black'
+            : 'border-white/20 bg-transparent hover:border-white/50'
         }`}
       >
-        {done && <Icon name="check" className="h-4 w-4 text-status-good led-glow-green" />}
+        {done && <Icon name="check" className="h-3 w-3 text-black stroke-[3]" />}
       </button>
 
       <div className="min-w-0 flex-1">

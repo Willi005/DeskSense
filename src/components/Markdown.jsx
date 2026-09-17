@@ -24,7 +24,7 @@ export default function Markdown({ text, className = '' }) {
         <ul key={`ul-${blocks.length}`} className="my-1.5 space-y-1.5 pl-1">
           {list.map((item, i) => (
             <li key={i} className="flex gap-2">
-              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-soft" />
+              <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-white/80" />
               <span>{renderInline(item)}</span>
             </li>
           ))}
@@ -45,7 +45,7 @@ export default function Markdown({ text, className = '' }) {
     } else {
       flushList()
       blocks.push(
-        <p key={`p-${blocks.length}`} className="my-1 leading-relaxed">
+        <p key={`p-${blocks.length}`} className="my-1.5 leading-relaxed">
           {renderInline(line)}
         </p>
       )
@@ -53,5 +53,5 @@ export default function Markdown({ text, className = '' }) {
   }
   flushList()
 
-  return <div className={`text-sm text-white/75 ${className}`}>{blocks}</div>
+  return <div className={`font-mono text-xs leading-relaxed text-white/80 ${className}`}>{blocks}</div>
 }

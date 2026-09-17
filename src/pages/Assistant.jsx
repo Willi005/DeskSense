@@ -95,8 +95,8 @@ export default function Assistant() {
         <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5" data-selectable>
           {messages.length === 0 && (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-sm bg-accent/20">
-                <Icon name="sparkles" className="h-7 w-7 text-accent" />
+              <span className="flex h-14 w-14 items-center justify-center rounded-sm border border-white/10 bg-white/5">
+                <Icon name="sparkles" className="h-7 w-7 text-white/80" />
               </span>
               <h3 className="mt-4 font-mono text-sm font-bold uppercase tracking-wider text-white">
                 Consola Lista para Consultas
@@ -122,14 +122,14 @@ export default function Assistant() {
           {messages.map((m, i) => (
             <div key={i} className={`flex gap-3 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {m.role === 'assistant' && (
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-accent/20">
-                  <Icon name="bot" className="h-4 w-4 text-accent" />
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-white/10 bg-white/5">
+                  <Icon name="bot" className="h-4 w-4 text-white/80" />
                 </span>
               )}
               <div
-                className={`max-w-[80%] rounded-sm p-4 text-sm ${
+                className={`max-w-[80%] rounded-sm p-3.5 font-mono text-xs leading-relaxed ${
                   m.role === 'user'
-                    ? 'border border-white/20 bg-white/10 text-white font-mono'
+                    ? 'border border-white/20 bg-white/10 text-white'
                     : 'tactile-well text-white/90'
                 }`}
               >
@@ -144,8 +144,8 @@ export default function Assistant() {
 
           {loading && (
             <div className="flex gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-accent/20">
-                <Icon name="bot" className="h-4 w-4 text-accent animate-pulse" />
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-white/10 bg-white/5">
+                <Icon name="bot" className="h-4 w-4 text-white/80 animate-pulse" />
               </span>
               <div className="tactile-well flex items-center gap-2 rounded-sm px-4 py-3">
                 <span className="h-2 w-2 rounded-full bg-accent animate-ping" />
