@@ -38,6 +38,8 @@ function SensorCard({
   history = [],
   className = '',
   large = false,
+  tall = false,
+  wide = false,
   paused = false,
   disabled = false,
 }) {
@@ -51,11 +53,11 @@ function SensorCard({
     return (
       <TactileCard
         index={index}
-        title={sensor.label}
-        statusText="OFFLINE"
-        statusDot="#475569"
+        title={SENSOR_SHORT_LABELS[sensorKey] || sensor.label}
+        statusText="DESACTIVADO"
+        statusDot="#64748B"
         hover={false}
-        className={`opacity-50 grayscale ${className}`}
+        className={`opacity-40 ${className}`}
       >
         <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
           <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-white/[0.04]">
@@ -73,7 +75,7 @@ function SensorCard({
     <TactileCard
       index={index}
       title={SENSOR_SHORT_LABELS[sensorKey] || sensor.label}
-      statusText={large ? statusText : undefined}
+      statusText={large || wide ? statusText : undefined}
       statusDot={paused ? '#64748B' : level.color}
       className={`transition-opacity duration-300 ${paused ? 'opacity-65' : ''} ${className}`}
     >
@@ -81,7 +83,7 @@ function SensorCard({
         <div className="flex items-baseline gap-1.5">
           <span
             className={`font-matrix font-bold tracking-tight text-white ${
-              large ? 'text-4xl lg:text-5xl' : 'text-2xl sm:text-3xl'
+              large || tall ? 'text-3xl lg:text-4xl' : 'text-2xl sm:text-3xl'
             }`}
           >
             {formatValue(sensorKey, value)}
@@ -98,9 +100,13 @@ function SensorCard({
       </div>
 
       {/* Area visualizadora instrumental Nothing OS segun el sensor */}
-      <div className="tactile-well mt-2 flex min-h-0 flex-1 flex-col justify-center overflow-hidden px-2 py-1.5">
+      <div
+        className={`tactile-well mt-2 flex min-h-0 flex-1 flex-col justify-center overflow-hidden ${
+          sensorKey === 'ruido' ? '!p-0' : 'px-2 py-1.5'
+        }`}
+      >
         {sensorKey === 'luz' ? (
-          <LightBatteryMeter value={value} color={level.color} />
+          <LightBatteryMeter value={value} color={level.color} tall={tall} />
         ) : sensorKey === 'ruido' ? (
           <AudioWaveform dbValue={value} color={level.color} />
         ) : sensorKey === 'temperatura' ? (

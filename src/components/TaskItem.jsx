@@ -31,7 +31,7 @@ function TaskItem({ task, onToggle, onEdit, onRemove }) {
       </button>
 
       <div className="min-w-0 flex-1">
-        <p className={`truncate text-sm font-medium ${done ? 'text-white/35 line-through' : 'text-white/90'}`}>
+        <p className={`truncate font-mono text-xs font-medium ${done ? 'text-white/35 line-through' : 'text-white/90'}`}>
           {task.title}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-white/45">

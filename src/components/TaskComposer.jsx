@@ -112,7 +112,6 @@ export default function TaskComposer({ onCreate }) {
   return (
     <div>
       <form onSubmit={submit} className="tactile-card flex items-center gap-2 rounded-sm border border-white/[0.05] bg-[#141519] px-4 py-3">
-        <Icon name="sparkles" className="h-5 w-5 shrink-0 text-accent" />
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -134,7 +133,7 @@ export default function TaskComposer({ onCreate }) {
         <button
           type="submit"
           disabled={!input.trim() || busy}
-          className="tactile-btn px-3 py-1.5 font-mono text-xs font-semibold text-accent hover:border-accent/40 disabled:opacity-40"
+          className="tactile-btn px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-white hover:border-white/40 disabled:opacity-40"
         >
           {busy ? 'Interpretando…' : 'Agregar'}
         </button>

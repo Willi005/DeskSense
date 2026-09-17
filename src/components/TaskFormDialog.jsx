@@ -4,16 +4,12 @@ import { PRIORITY_LABELS, COMPLEXITY_LABELS, toDateKey } from '../lib/tasks'
 // Mismas clases que `inputCls` de Settings.jsx, para que los controles del
 // diálogo no desentonen con el resto de la aplicación.
 const FIELD =
-  'w-full rounded-sm border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white/90 placeholder-white/30 outline-none transition-colors focus:border-accent/60'
+  'w-full rounded-sm border border-white/15 bg-[#08090C] px-3.5 py-2 font-mono text-xs text-white/90 placeholder:text-white/30 outline-none transition-colors focus:border-white/50 focus:bg-white/[0.03]'
 
 export default function TaskFormDialog({ task, onSave, onClose }) {
   const dialogRef = useRef(null)
   const [form, setForm] = useState({
     title: task?.title || '',
-    // Al EDITAR se conserva la ausencia de fecha. Poner la de hoy por defecto
-    // aquí haría que corregir el título de una tarea sin fecha le asignara una
-    // en silencio, cambiando el período al que pertenece sin que nadie lo pida.
-    // Al CREAR sí tiene sentido proponer hoy.
     dueDate: task ? task.dueDate || '' : toDateKey(),
     priority: task?.priority || 'medium',
     complexity: task?.complexity || 'shallow',
@@ -36,9 +32,6 @@ export default function TaskFormDialog({ task, onSave, onClose }) {
     })
   }
 
-  // `role="dialog"` con `aria-modal` promete un comportamiento modal: cerrarse
-  // con Escape y no dejar que el foco se escape por detrás del overlay. Sin esto
-  // los atributos anuncian algo que la interfaz no cumple.
   useEffect(() => {
     const previouslyFocused = document.activeElement
 
@@ -67,7 +60,6 @@ export default function TaskFormDialog({ task, onSave, onClose }) {
     document.addEventListener('keydown', onKeyDown)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      // Devolver el foco a donde estaba evita que quede perdido al cerrar.
       if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus()
     }
   }, [onClose])
@@ -77,21 +69,24 @@ export default function TaskFormDialog({ task, onSave, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label={task ? 'Editar tarea' : 'Nueva tarea'}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/80 p-4 backdrop-blur-md animate-fade-in"
       onClick={onClose}
     >
       <form
         ref={dialogRef}
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="glass w-full max-w-md space-y-4 rounded-sm p-6"
+        className="glyph-card relative w-full max-w-md space-y-4 rounded-sm border border-white/15 bg-[#0C0D10] p-6 shadow-2xl"
       >
-        <h2 className="text-lg font-semibold text-white">
-          {task ? 'Editar tarea' : 'Nueva tarea'}
-        </h2>
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
+            // TAREA // {task ? 'EDITAR' : 'NUEVA'}
+          </h2>
+          <span className="nothing-dot" />
+        </div>
 
         <label className="block space-y-1.5">
-          <span className="text-xs text-white/50">Título</span>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">Título</span>
           <input
             value={form.title}
             onChange={(e) => set('title', e.target.value)}
@@ -101,7 +96,7 @@ export default function TaskFormDialog({ task, onSave, onClose }) {
         </label>
 
         <label className="block space-y-1.5">
-          <span className="text-xs text-white/50">Fecha objetivo</span>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">Fecha objetivo</span>
           <input
             type="date"
             value={form.dueDate || ''}
@@ -112,34 +107,34 @@ export default function TaskFormDialog({ task, onSave, onClose }) {
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block space-y-1.5">
-            <span className="text-xs text-white/50">Prioridad</span>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">Prioridad</span>
             <select
               value={form.priority}
               onChange={(e) => set('priority', e.target.value)}
               className={FIELD}
             >
               {Object.entries(PRIORITY_LABELS).map(([id, label]) => (
-                <option key={id} value={id}>{label}</option>
+                <option key={id} value={id} className="bg-[#0C0D10] text-white">{label}</option>
               ))}
             </select>
           </label>
 
           <label className="block space-y-1.5">
-            <span className="text-xs text-white/50">Complejidad</span>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">Complejidad</span>
             <select
               value={form.complexity}
               onChange={(e) => set('complexity', e.target.value)}
               className={FIELD}
             >
               {Object.entries(COMPLEXITY_LABELS).map(([id, label]) => (
-                <option key={id} value={id}>{label}</option>
+                <option key={id} value={id} className="bg-[#0C0D10] text-white">{label}</option>
               ))}
             </select>
           </label>
         </div>
 
         <label className="block space-y-1.5">
-          <span className="text-xs text-white/50">Minutos estimados (opcional)</span>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">Minutos estimados (opcional)</span>
           <input
             type="number"
             min="0"
@@ -149,18 +144,18 @@ export default function TaskFormDialog({ task, onSave, onClose }) {
           />
         </label>
 
-        <div className="flex justify-end gap-2 pt-1">
+        <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.06]">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-sm px-4 py-2 text-sm text-white/60 transition-colors hover:text-white/90"
+            className="tactile-btn rounded-sm px-4 py-2 font-mono text-xs uppercase tracking-wider text-white/50 transition-colors hover:text-white"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={!form.title.trim()}
-            className="rounded-sm bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-accent-deep active:scale-[0.99] disabled:opacity-40"
+            className="tactile-btn rounded-sm border border-white/30 bg-white/10 px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-all hover:border-white/60 hover:bg-white/20 active:scale-[0.98] disabled:opacity-30"
           >
             Guardar
           </button>

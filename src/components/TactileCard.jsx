@@ -22,7 +22,7 @@ function TactileCard({
 
   return (
     <Tag
-      className={`glyph-card relative flex flex-col overflow-hidden ${
+      className={`glyph-card relative flex min-w-0 flex-col overflow-hidden ${
         hover ? 'glyph-card-hover' : ''
       } ${className}`}
       {...props}

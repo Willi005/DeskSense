@@ -89,34 +89,45 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
         </TactileCard>
       )}
 
-      {/* Bento Grid modular táctil */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:auto-rows-[195px] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[172px] xl:auto-rows-[195px]">
-        {/* Módulo 01: Presencia / Radar ultrasónico */}
+      {/* Bento Grid modular táctil equilibrado: Luz vertical, Ruido horizontal continuo */}
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:auto-rows-[195px] sm:gap-3.5 lg:grid-cols-4 lg:auto-rows-[172px] xl:auto-rows-[195px] lg:gap-3">
+        {/* Módulo 01: Presencia / Radar ultrasónico (Col 1, Filas 1-2) */}
         <PresenceCard
           present={presence}
           distance={values.distancia}
-          className="lg:col-span-1 lg:row-span-2 lg:col-start-1 lg:row-start-1"
+          className="sm:col-span-1 sm:row-span-2 lg:col-span-1 lg:row-span-2 lg:col-start-1 lg:row-start-1"
         />
 
-        {/* Módulo 02: Calidad de Aire PM2.5 con gran pantalla */}
+        {/* Módulo 05: Luz / Batería LED vertical Nothing (Col 2, Filas 1-2) */}
         <SensorCard
-          sensorKey="pm25"
-          value={values.pm25}
-          history={history.pm25}
-          large
+          sensorKey="luz"
+          value={values.luz}
+          history={history.luz}
+          tall
           paused={paused}
-          disabled={off('pm25')}
-          className="lg:col-span-2 lg:row-span-2 lg:col-start-1 lg:row-start-3"
+          disabled={off('luz')}
+          className="sm:col-span-1 sm:row-span-2 lg:col-span-1 lg:row-span-2 lg:col-start-2 lg:row-start-1"
         />
 
-        {/* Módulos secundarios 03 & 04: Temperatura y Humedad */}
+        {/* Módulo 06: Ruido / Osciloscopio acústico continuo tipo DAW (Cols 3-4, Fila 1) */}
+        <SensorCard
+          sensorKey="ruido"
+          value={values.ruido}
+          history={history.ruido}
+          wide
+          paused={paused}
+          disabled={off('ruido')}
+          className="sm:col-span-2 sm:row-span-1 lg:col-span-2 lg:row-span-1 lg:col-start-3 lg:row-start-1"
+        />
+
+        {/* Módulos secundarios 03 & 04: Temperatura y Humedad (Cols 3 y 4, Fila 2) */}
         <SensorCard
           sensorKey="temperatura"
           value={values.temperatura}
           history={history.temperatura}
           paused={paused}
           disabled={off('temperatura')}
-          className="lg:col-start-2 lg:row-start-1"
+          className="sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1 lg:col-start-3 lg:row-start-2"
         />
         <SensorCard
           sensorKey="humedad"
@@ -124,31 +135,24 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
           history={history.humedad}
           paused={paused}
           disabled={off('humedad')}
-          className="lg:col-start-2 lg:row-start-2"
+          className="sm:col-span-1 sm:row-span-1 lg:col-span-1 lg:row-span-1 lg:col-start-4 lg:row-start-2"
         />
 
-        {/* Módulos secundarios 05 & 06: Luz y Ruido */}
+        {/* Módulo 02: Calidad de Aire PM2.5 con gran pantalla (Cols 1-2, Filas 3-4) */}
         <SensorCard
-          sensorKey="luz"
-          value={values.luz}
-          history={history.luz}
+          sensorKey="pm25"
+          value={values.pm25}
+          history={history.pm25}
+          large
           paused={paused}
-          disabled={off('luz')}
-          className="lg:col-start-3 lg:row-start-4"
-        />
-        <SensorCard
-          sensorKey="ruido"
-          value={values.ruido}
-          history={history.ruido}
-          paused={paused}
-          disabled={off('ruido')}
-          className="lg:col-start-4 lg:row-start-4"
+          disabled={off('pm25')}
+          className="sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2 lg:col-start-1 lg:row-start-3"
         />
 
-        {/* Módulo 07: Agente IA ambiental */}
+        {/* Módulo 07: Agente IA ambiental (Cols 3-4, Filas 3-4) */}
         <RecommendationsCard
           onOpenAssistant={onOpenAssistant}
-          className="sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-3 lg:col-start-3 lg:row-start-1"
+          className="sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2 lg:col-start-3 lg:row-start-3"
         />
       </div>
     </>
