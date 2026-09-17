@@ -89,7 +89,6 @@ export default function RecommendationsCard({ className = '', onOpenAssistant })
         className="tactile-btn mt-3 flex items-center justify-center gap-2 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-all hover:border-white/40 hover:bg-white/[0.04]"
       >
         <span className="nothing-dot" />
-        <Icon name="bot" className="h-4 w-4 text-white" />
         <span>Abrir consola interactiva IA</span>
       </button>
     </TactileCard>

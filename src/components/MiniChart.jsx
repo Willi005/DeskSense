@@ -9,7 +9,7 @@ const fmtTime = (ts) => {
 
 // Compact sparkline-style area/line chart for dashboard cards.
 // Transparent background with professional scale axes and delimitation grid lines.
-function MiniChart({ data, color = '#FFFFFF', unit = '', height = '100%' }) {
+function MiniChart({ data, color = '#FFFFFF', unit = '', height = '100%', isLarge = false }) {
   const reactId = useId()
   const gradId = `minichart-grad-${reactId.replace(/[:]/g, '')}`
 
@@ -24,9 +24,19 @@ function MiniChart({ data, color = '#FFFFFF', unit = '', height = '100%' }) {
     )
   }
 
+  const chartMargin = isLarge
+    ? { top: 12, right: 16, bottom: 22, left: 8 }
+    : { top: 6, right: 8, bottom: 16, left: 4 }
+
+  const tickStyle = {
+    fill: 'rgba(255,255,255,0.45)',
+    fontSize: isLarge ? 10 : 8,
+    fontFamily: 'monospace',
+  }
+
   return (
     <ResponsiveContainer width="100%" height={height}>
-      <AreaChart data={data} margin={{ top: 6, right: 6, bottom: 0, left: -8 }}>
+      <AreaChart data={data} margin={chartMargin}>
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={color} stopOpacity={0.2} />
@@ -37,21 +47,22 @@ function MiniChart({ data, color = '#FFFFFF', unit = '', height = '100%' }) {
         <XAxis
           dataKey="ts"
           tickFormatter={fmtTime}
-          tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 8, fontFamily: 'monospace' }}
-          axisLine={{ stroke: 'rgba(255,255,255,0.08)' }}
+          tick={tickStyle}
+          axisLine={{ stroke: 'rgba(255,255,255,0.12)' }}
           tickLine={false}
-          tickMargin={3}
-          height={14}
-          minTickGap={28}
+          tickMargin={isLarge ? 6 : 4}
+          height={isLarge ? 22 : 16}
+          minTickGap={32}
           interval="preserveStartEnd"
         />
         <YAxis
           domain={['auto', 'auto']}
-          tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 8, fontFamily: 'monospace' }}
+          tick={tickStyle}
           axisLine={false}
           tickLine={false}
-          width={18}
-          tickCount={3}
+          width={isLarge ? 34 : 24}
+          tickCount={isLarge ? 4 : 3}
+          tickMargin={4}
           tickFormatter={(val) => Math.round(val)}
         />
         <Tooltip

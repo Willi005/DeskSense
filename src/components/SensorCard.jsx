@@ -2,8 +2,10 @@ import { memo } from 'react'
 import TactileCard from './TactileCard'
 import Icon from './Icon'
 import GlyphStrip from './GlyphStrip'
-import GlyphAudioVisualizer from './GlyphAudioVisualizer'
 import MiniChart from './MiniChart'
+import LightBatteryMeter from './LightBatteryMeter'
+import AudioWaveform from './AudioWaveform'
+import TerminalThermometer from './TerminalThermometer'
 import { SENSORS, classify, formatValue } from '../lib/sensors'
 
 const SENSOR_INDEXES = {
@@ -95,10 +97,14 @@ function SensorCard({
         )}
       </div>
 
-      {/* Area visualizadora: Tira Glyph instantánea + micro-matriz temporal */}
-      <div className="tactile-well mt-3 flex min-h-0 flex-1 flex-col justify-center overflow-hidden px-2.5 py-2">
-        {sensorKey === 'ruido' ? (
-          <GlyphAudioVisualizer dbValue={value} color={level.color} />
+      {/* Area visualizadora instrumental Nothing OS segun el sensor */}
+      <div className="tactile-well mt-2 flex min-h-0 flex-1 flex-col justify-center overflow-hidden px-2 py-1.5">
+        {sensorKey === 'luz' ? (
+          <LightBatteryMeter value={value} color={level.color} />
+        ) : sensorKey === 'ruido' ? (
+          <AudioWaveform dbValue={value} color={level.color} />
+        ) : sensorKey === 'temperatura' ? (
+          <TerminalThermometer value={value} color={level.color} />
         ) : (
           <>
             <GlyphStrip
@@ -108,11 +114,12 @@ function SensorCard({
               color={level.color}
               className="mb-1.5 w-full shrink-0"
             />
-            <div className="flex min-h-[48px] flex-1 items-center justify-center overflow-hidden">
+            <div className="flex min-h-[52px] flex-1 items-center justify-center overflow-hidden">
               <MiniChart
                 data={history}
                 color={level.color}
                 unit={sensor.unit}
+                isLarge={large}
               />
             </div>
           </>
