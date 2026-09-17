@@ -47,26 +47,26 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
         }
       />
 
-      {/* Ventana de concentración activa con LED esmeralda continuo */}
+      {/* Ventana de concentración activa con diseño Nothing OS */}
       {focusPhase === 'active' && !paused && (
         <TactileCard
           hover={false}
-          className="mb-4 flex flex-row items-center gap-3 border-status-good/30 bg-[#101915] !p-3.5"
+          className="mb-4 flex flex-row items-center gap-3 border-white/20 bg-[#0C0D10]/90 !p-3.5"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-status-good/15">
-            <Icon name="check" className="h-4 w-4 text-status-good" />
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white shadow-tactile-well">
+            <Icon name="check" className="h-4 w-4 text-white" />
           </span>
           <p className="font-mono text-xs leading-relaxed text-white/80">
-            <span className="font-bold text-status-good uppercase tracking-wider">
-              • Ventana de Concentración Activa //
+            <span className="font-bold text-white uppercase tracking-wider font-ndot">
+              // PROTOCOLO DE CONCENTRACIÓN ACTIVO //
             </span>{' '}
             {suggestedTask ? (
               <>
-                Entorno en condición óptima. Tarea sugerida:{' '}
+                Condición ambiental óptima. Tarea sugerida:{' '}
                 <span className="font-semibold text-white">«{suggestedTask.title}»</span>.
               </>
             ) : (
-              'Entorno en condición óptima sostenida para trabajo profundo.'
+              'Entorno en condición nominal sostenida para trabajo profundo.'
             )}
           </p>
         </TactileCard>
@@ -75,16 +75,16 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
       {paused && (
         <TactileCard
           hover={false}
-          className="mb-4 flex flex-row items-center gap-3 border-white/[0.05] bg-[#121316] !p-3.5"
+          className="mb-4 flex flex-row items-center gap-3 border-white/[0.08] bg-[#0C0D10]/70 !p-3.5"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.04]">
-            <Icon name="user-x" className="h-4 w-4 text-white/45" />
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
+            <Icon name="user-x" className="h-4 w-4 text-white/40" />
           </span>
           <p className="font-mono text-xs leading-relaxed text-white/50">
-            <span className="font-semibold text-white/75 uppercase tracking-wider">
-              • Monitoreo en Pausa //
+            <span className="font-semibold text-white/70 uppercase tracking-wider font-ndot">
+              // MODO REPOSO // SIN PRESENCIA
             </span>{' '}
-            Escritorio desocupado. El dispositivo entra en reposo y conserva las últimas lecturas.
+            Escritorio desocupado. Telemetría activa en pausa para conservación de energía.
           </p>
         </TactileCard>
       )}

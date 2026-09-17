@@ -3,11 +3,11 @@ import { useTelemetry } from '../context/TelemetryContext'
 import logoDark from '../assets/logo-dark.svg'
 
 const STATUS_META = {
-  open: { label: 'All systems operational', color: '#FFFFFF', dotClass: 'led-glow-white animate-pulse' },
-  connecting: { label: 'Connecting to broker…', color: '#FACC15', dotClass: 'animate-pulse' },
-  closed: { label: 'Broker offline', color: '#EF4444', dotClass: '' },
-  error: { label: 'Connection error', color: '#EF4444', dotClass: '' },
-  idle: { label: 'Awaiting configuration', color: '#71717A', dotClass: '' },
+  open: { label: 'LIVE TELEMETRY', color: '#E52E2E', dotClass: 'nothing-dot animate-pulse' },
+  connecting: { label: 'CONNECTING…', color: '#FACC15', dotClass: 'animate-pulse' },
+  closed: { label: 'BROKER OFFLINE', color: '#71717A', dotClass: '' },
+  error: { label: 'SYSTEM ERROR', color: '#EF4444', dotClass: '' },
+  idle: { label: 'STANDBY', color: '#71717A', dotClass: '' },
 }
 
 function WinButton({ name, onClick, danger }) {
@@ -29,39 +29,39 @@ export default function TitleBar() {
   const api = typeof window !== 'undefined' ? window.electronAPI : null
 
   return (
-    <header className="drag-region flex h-11 shrink-0 items-center justify-between border-b border-white/[0.05] bg-[#08090C]/80 px-4 backdrop-blur-md">
-      {/* Lado izquierdo: Marca técnica del sistema */}
+    <header className="drag-region flex h-11 shrink-0 items-center justify-between border-b border-white/[0.06] bg-[#000000]/90 px-4 backdrop-blur-md">
+      {/* Lado izquierdo: Marca técnica Nothing OS */}
       <div className="flex min-w-0 items-center gap-2.5">
         <img
           src={logoDark}
           alt="DeskSense"
           draggable={false}
-          className="h-5 w-5 shrink-0 rounded-[5px]"
+          className="h-5 w-5 shrink-0 rounded-[5px] ring-1 ring-white/10"
         />
         <div className="flex items-center gap-2 font-mono">
-          <span className="text-xs font-bold tracking-wider text-white">
-            DESKSENSE
+          <span className="font-ndot text-xs font-bold tracking-wider text-white">
+            DESKSENSE (R)
           </span>
-          <span className="text-[10px] tracking-widest text-white/50">
-            // AIOT WORKSPACE
+          <span className="text-[10px] tracking-widest text-white/40">
+            // GLYPH INTERFACE
           </span>
-          <span className="hidden text-[10px] text-white/30 md:inline">
+          <span className="hidden text-[9px] text-white/30 md:inline font-mono">
             [v1.2.1]
           </span>
         </div>
       </div>
 
-      {/* Centro/Derecha: Estado del sistema estilo DeerFlow póster */}
+      {/* Centro/Derecha: Estado del sistema con Nothing Red Dot */}
       <div className="flex shrink-0 items-center gap-3">
         <div
-          className="no-drag flex items-center gap-2 rounded-full border border-white/[0.06] bg-[#15161A] px-3 py-1 font-mono text-[11px] tracking-wide text-white/75"
+          className="no-drag flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0C0D10] px-3 py-1 font-mono text-[11px] tracking-wider text-white/80 shadow-tactile-well"
           title={lastUpdate ? `Última lectura: ${new Date(lastUpdate).toLocaleString('es-CL')}` : ''}
         >
           <span
             className={`h-2 w-2 rounded-full ${meta.dotClass}`}
             style={{ backgroundColor: meta.color }}
           />
-          <span className="hidden sm:inline font-medium">{meta.label}</span>
+          <span className="hidden sm:inline font-semibold tracking-wider">{meta.label}</span>
         </div>
 
         {api && api.platform !== 'darwin' && (
