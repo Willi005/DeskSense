@@ -26,31 +26,39 @@ export default {
       },
       colors: {
         white: 'rgb(var(--w, 255 255 255) / <alpha-value>)',
-        ambient: '#050507',
+        ambient: '#000000',
         surface: {
           card: '#0D0E11',
           hover: '#141519',
-          well: '#060709',
+          well: '#050608',
           border: 'rgba(255, 255, 255, 0.08)',
+        },
+        nothing: {
+          red: '#E52E2E',
+        },
+        glyph: {
+          led: '#FFFFFF',
+          off: '#15161A',
+          bar: '#22242B',
         },
         led: {
           accent: '#FFFFFF',
           white: '#FFFFFF',
           yellow: '#FACC15',
-          red: '#EF4444',
-          off: '#1A1B20',
+          red: '#E52E2E',
+          off: '#15161A',
         },
-        // Acento monocromatico futurista
+        // Acento monocromatico Nothing
         accent: {
           DEFAULT: '#FFFFFF',
           soft: '#F4F4F5',
           deep: '#D4D4D8',
         },
-        // Niveles de estado: Blanco (Optimo), Amarillo (Aviso), Rojo (Alarma)
+        // Niveles de estado: Blanco (Optimo), Amarillo (Aviso), Rojo Nothing (Alarma)
         status: {
           good: '#FFFFFF',
           moderate: '#FACC15',
-          bad: '#EF4444',
+          bad: '#E52E2E',
           severe: '#DC2626',
         },
       },
