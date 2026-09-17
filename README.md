@@ -8,38 +8,48 @@ vía MQTT. Incluye un asistente de IA acotado al entorno y alertas automáticas.
 Sensores: HC-SR04 (presencia), DHT11 (temperatura/humedad), Sensirion SPS30
 (PM1.0/2.5/4.0/10), KY-037 (ruido) y DFRobot DFR0026 (luz).
 
-## Descargar e instalar (Windows)
+## Descargar e instalar
 
 La versión empaquetada está disponible en las
 [**Releases** del repositorio](https://github.com/Willi005/DeskSense/releases).
 
-1. Descarga **`DeskSense-Setup-1.0.1.exe`** de la última release.
-2. Ejecútalo y sigue el asistente de instalación.
-3. Se crea un **acceso directo en el escritorio** y en el menú Inicio.
+- **Windows:** Descarga **`DeskSense-Setup-1.3.0.exe`** y ejecuta el instalador.
+- **Linux:** Descarga **`DeskSense-1.3.0.AppImage`**, dale permisos de ejecución (`chmod +x`) y ejecútalo.
 
-> El instalador no está firmado digitalmente, así que Windows SmartScreen puede
+> En Windows, como el instalador no está firmado digitalmente, SmartScreen puede
 > mostrar un aviso: *Más información → Ejecutar de todas formas*.
+
+## Filosofía de Diseño: Nothing (R) Industrial Minimalism
+
+A partir de la versión 1.3.0, DeskSense adopta una identidad visual y táctil inspirada en el minimalismo industrial de **Nothing (R)** y **Teenage Engineering**, sustituyendo el *glassmorphism* genérico por una interfaz de instrumental de precisión:
+
+- **Chasis y Superficies de Vidrio Técnico:** Paleta oscura dominada por el negro chasis (`#000000`) y tarjetas de vidrio ahumado (`#0C0D10`) con bordes ultra-finos de baja luminancia (`#22252A`), eliminando brillos excesivos y skeumorfismo para favorecer el enfoque en los datos.
+- **Acento Funcional Único (Nothing Red):** Ausencia de colores superfluos; se utiliza el característico punto rojo **Nothing Red** (`#E52E2E`) exclusivamente como indicador funcional de alta relevancia (presencia detectada, cabezal de reproducción y estados críticos).
+- **Tipografía Técnica Monospace:** Integración de fuentes monoespaciadas y estética *dot-matrix* en lecturas métricas, consolas de telemetría y respuestas del asistente IA, evocando instrumental de laboratorio y consolas de hardware transparentes.
+- **Visualizadores Especializados de Hardware:**
+  - **Sensor de Luz (Batería LED Vertical):** Visualizador columnar de 8 LEDs lineales apilados verticalmente que se encienden progresivamente en blanco frío según la iluminación ambiental, optimizando el espacio horizontal.
+  - **Sensor de Ruido (Osciloscopio DAW Continuo):** Onda de audio acústica continua tipo estación de trabajo de audio digital (DAW), con regla temporal superior en milisegundos (`0ms`, `500ms`, `1000ms`), cabezal de escaneo Nothing Red y reactividad proporcional al nivel sonoro (onda fluida en silencio, agitada ante ruido).
+  - **Sensor de Confort e Higrometría (Psicrómetro de Doble Columna):** Doble barra simétrica de LEDs para Temperatura y Humedad, integrando cálculo termodinámico en tiempo real del **Punto de Rocío ($T_d$)** mediante la ecuación de Magnus-Tetens, margen de condensación y diagnóstico ambiental centralizado (`SUPERFICIE SECA` / confort higrotérmico).
+  - **Material Particulado (Espectro PM2.5):** Gráfica de telemetría de alta resolución con retícula técnica y ejes X/Y calibrados con precisión milimétrica.
+- **Navegación Táctil Minimalista:** Barra lateral tipo rack industrial con numeración ordinal (`01`, `02`, `03`...) y logotipo en alto contraste blanco y negro.
 
 ## Características
 
-- **Dashboard en tiempo real** con layout *bento grid* y estética *glassmorphism*
-  (visionOS / Apple): tarjeta por sensor con valor actual, badge de estado,
-  mini-gráfico de historial reciente (Recharts) e indicador de presencia destacado.
+- **Dashboard en tiempo real** con layout *bento grid* de 4 columnas: tarjetas técnicas especializadas para cada sensor ambiental, indicador de presencia con LED Nothing Red y botón directo para la consola interactiva del Asistente IA.
 - **Historial** con selector de rango (presets + rango personalizado). Usa la REST
   API de ThingsBoard con **agregación del lado del servidor** para cubrir todo el
   rango sin saturar de puntos.
-- **Asistente de IA multi-proveedor** con selector de modelo: Gemini, GPT y Llama
-  vía **OpenRouter**, y Claude vía **Anthropic**. Recibe los valores actuales de los
-  sensores como contexto y está **acotado al ambiente de trabajo** (rechaza temas
-  ajenos como código o consultas generales).
+- **Asistente de IA multi-proveedor** con selector de modelo neutro (Gemini, GPT y Llama
+  vía **OpenRouter**, y Claude vía **Anthropic**). Respuestas formateadas en tipografía técnica,
+  recibe los valores actuales de los sensores como contexto y está **acotado al ambiente de trabajo**
+  (rechaza temas ajenos como código o consultas generales).
 - **Alertas automáticas**: cuando una métrica entra en nivel malo/crítico, muestra
-  una nota en pantalla con un consejo de la IA y lanza una **notificación push del
+  una nota técnica en pantalla con un consejo de la IA y lanza una **notificación push del
   sistema** (funciona incluso con la app minimizada).
-- **Tareas**: modelo con título, fecha de vencimiento, prioridad (Alta/Media/Baja),
-  complejidad (Profunda/Ligera), minutos estimados y estado. Tres caminos de entrada:
-  texto en lenguaje natural (interpretado por IA con respaldo determinista), voz, y
-  formulario manual. Se guardan en `~/.config/desksense/desksense-data.json` vía
-  puente IPC.
+- **Tareas**: gestión de flujo de trabajo con checkboxes circulares táctiles, título,
+  fecha de vencimiento, prioridad (Alta/Media/Baja), complejidad (Profunda/Ligera), minutos estimados y estado.
+  Tres caminos de entrada: texto en lenguaje natural (interpretado por IA con respaldo determinista), voz, y
+  modal minimalista Nothing. Persistencia local en `~/.config/desksense/desksense-data.json` vía IPC.
 - **Reportes de rendimiento**: períodos Hoy y Esta semana (lunes a domingo) con
   porcentaje de cumplimiento de tareas, Índice de Entorno (0–100, que
   clasifica el entorno en cada instante del período y promedia esos puntajes, de modo
@@ -47,11 +57,9 @@ La versión empaquetada está disponible en las
   completadas según la calidad del entorno del momento.
 - **Ventanas de concentración**: máquina de estados que avisa cuando el entorno lleva
   10 minutos continuos en nivel óptimo con presencia, sugiriendo la tarea profunda
-  pendiente de mayor prioridad. Enfriamiento de 60 minutos para no abrumar. Se
-  registran para los reportes.
-- **Apariencia**: tema **claro/oscuro** (glass en ambos) y la opción de
-  **habilitar/deshabilitar sensores** del panel (los deshabilitados se pausan en el
-  Dashboard y se excluyen de las alertas y del contexto de la IA).
+  pendiente de mayor prioridad. Banner horizontal técnico con enfriamiento de 60 minutos.
+- **Apariencia**: temas Nothing sobrios de alto contraste y control de activación por sensor
+  (los deshabilitados se pausan en el Dashboard y se excluyen de las alertas y del contexto de la IA).
 
 ## Tecnología
 
