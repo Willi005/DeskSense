@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import PageHeader from '../components/PageHeader'
-import GlassCard from '../components/GlassCard'
+import TactileCard from '../components/TactileCard'
 import Icon from '../components/Icon'
 import { useSettings } from '../context/SettingsContext'
 import ModelSelector from '../components/ModelSelector'
@@ -9,15 +9,17 @@ import Toggle from '../components/Toggle'
 function Field({ label, hint, children }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium text-white/60">{label}</span>
+      <span className="mb-1.5 block font-mono text-[11px] font-medium tracking-wide uppercase text-white/60">
+        {label}
+      </span>
       {children}
-      {hint && <span className="mt-1 block text-[11px] text-white/35">{hint}</span>}
+      {hint && <span className="mt-1 block font-mono text-[10px] text-white/35">{hint}</span>}
     </label>
   )
 }
 
 const inputCls =
-  'w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white/90 placeholder-white/30 outline-none transition-colors focus:border-accent/60'
+  'w-full rounded-xl border border-white/[0.08] bg-[#0F1013] px-3.5 py-2 font-mono text-xs text-white/90 placeholder-white/30 outline-none transition-colors focus:border-accent shadow-tactile-well'
 
 function SecretInput({ value, onChange, placeholder }) {
   const [show, setShow] = useState(false)
@@ -28,15 +30,15 @@ function SecretInput({ value, onChange, placeholder }) {
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className={`${inputCls} pr-10`}
+        className={`${inputCls} pr-12`}
         autoComplete="off"
       />
       <button
         type="button"
         onClick={() => setShow((s) => !s)}
-        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-white/40 hover:text-white/70"
+        className="tactile-btn absolute right-2 top-1/2 -translate-y-1/2 px-2 py-0.5 font-mono text-[10px] text-white/50 hover:text-white"
       >
-        {show ? 'Ocultar' : 'Ver'}
+        {show ? 'OCULTAR' : 'VER'}
       </button>
     </div>
   )
@@ -46,7 +48,7 @@ export default function Settings({ onConnected }) {
   const { settings, update, connect } = useSettings()
   const [form, setForm] = useState(settings)
   const [connecting, setConnecting] = useState(false)
-  const [result, setResult] = useState(null) // { ok, message }
+  const [result, setResult] = useState(null)
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
 
@@ -66,7 +68,7 @@ export default function Settings({ onConnected }) {
       } else {
         setResult({
           ok: false,
-          message: `Autenticación correcta, pero ${error} Puedes pegar el Device ID manualmente (en ThingsBoard: abre el dispositivo → "Copy device ID") y pulsar Guardar.`,
+          message: `Autenticación correcta, pero ${error} Puedes pegar el Device ID manualmente y pulsar Guardar.`,
         })
       }
     } catch (e) {
@@ -77,98 +79,95 @@ export default function Settings({ onConnected }) {
   }
 
   const handleSave = () => {
-    // aiModelId is applied instantly by ModelSelector; don't let the form's
-    // stale value clobber it on save.
     update({ ...form, aiModelId: settings.aiModelId })
-    setResult({ ok: true, message: 'Configuración guardada.' })
+    setResult({ ok: true, message: 'Configuración de chasis guardada.' })
   }
 
   return (
     <>
-      <PageHeader title="Configuración" subtitle="Conexión a ThingsBoard y asistente de IA" />
+      <PageHeader title="Ajustes del Sistema" subtitle="Parámetros de broker ThingsBoard, inferencia IA y telemetría" />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* ThingsBoard */}
-        <GlassCard className="p-6">
-          <div className="mb-5 flex items-center gap-2.5">
+        <TactileCard index="01" title="BROKER THINGSBOARD" hover={false} className="p-6">
+          <div className="mb-4 flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/20">
-              <Icon name="wifi" className="h-[18px] w-[18px] text-accent-soft" />
+              <Icon name="wifi" className="h-4 w-4 text-accent" />
             </span>
             <div>
-              <h3 className="text-base font-semibold text-white">ThingsBoard</h3>
-              <p className="text-xs text-white/45">Servidor de telemetría IoT</p>
+              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-white">Servidor MQTT / REST</h3>
+              <p className="font-mono text-[10px] text-white/45">Recepción de telemetría del ESP32</p>
             </div>
           </div>
 
-          <div className="space-y-4">
-            <Field label="Servidor (host)">
+          <div className="space-y-3.5">
+            <Field label="Host / Servidor">
               <input className={inputCls} value={form.tbHost} onChange={set('tbHost')} placeholder="http://200.13.5.20:8080" />
             </Field>
             <Field label="Usuario">
-              <input className={inputCls} value={form.tbUsername} onChange={set('tbUsername')} autoComplete="username" placeholder="Ingresa tu correo electrónico" />
+              <input className={inputCls} value={form.tbUsername} onChange={set('tbUsername')} autoComplete="username" placeholder="usuario@correo.cl" />
             </Field>
             <Field label="Contraseña">
               <SecretInput value={form.tbPassword} onChange={set('tbPassword')} placeholder="••••••••" />
             </Field>
-            <Field label="Nombre del dispositivo">
-              <input className={inputCls} value={form.deviceName} onChange={set('deviceName')} placeholder="Nombre del dispositivo en ThingsBoard" />
+            <Field label="Dispositivo Target">
+              <input className={inputCls} value={form.deviceName} onChange={set('deviceName')} placeholder="monitoreo-escritorio" />
             </Field>
 
             <button
               onClick={handleConnect}
               disabled={connecting || !form.tbPassword}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-2.5 text-sm font-semibold text-white transition-all hover:bg-accent-deep active:scale-[0.99] disabled:opacity-40"
+              className="tactile-btn flex w-full items-center justify-center gap-2 border-accent/40 bg-[#141519] py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent hover:text-white disabled:opacity-40"
             >
-              <Icon name={connecting ? 'loader' : 'key'} className={`h-4 w-4 ${connecting ? 'animate-spin' : ''}`} />
-              {connecting ? 'Conectando…' : 'Conectar y obtener token'}
+              <Icon name={connecting ? 'loader' : 'key'} className={`h-3.5 w-3.5 ${connecting ? 'animate-spin' : ''}`} />
+              <span>{connecting ? 'Conectando…' : 'Autenticar y Obtener Token'}</span>
             </button>
 
-            <Field label="JWT Token" hint="Se completa automáticamente al conectar. También puedes pegarlo manualmente.">
+            <Field label="JWT Token" hint="Se resuelve automáticamente al autenticar.">
               <textarea
-                className={`${inputCls} h-20 resize-none font-mono text-[11px] leading-relaxed`}
+                className={`${inputCls} h-16 resize-none`}
                 value={form.jwt}
                 onChange={set('jwt')}
-                placeholder="Se completa automáticamente al conectar. También puedes pegarlo manualmente"
+                placeholder="Token de sesión activo"
                 data-selectable
               />
             </Field>
 
-            <Field label="Device ID (resuelto)" hint="UUID del dispositivo usado para la REST API y el WebSocket.">
-              <input className={`${inputCls} font-mono text-[11px]`} value={form.deviceId} onChange={set('deviceId')} placeholder="se resuelve al conectar" data-selectable />
+            <Field label="Device ID (UUID)">
+              <input className={inputCls} value={form.deviceId} onChange={set('deviceId')} placeholder="UUID del dispositivo" data-selectable />
             </Field>
           </div>
-        </GlassCard>
+        </TactileCard>
 
-        {/* Anthropic + device */}
+        {/* Asistente IA + Configuración local */}
         <div className="space-y-4">
-          <GlassCard className="p-6">
-            <div className="mb-5 flex items-center gap-2.5">
+          <TactileCard index="02" title="MOTOR DE INFERENCIA IA" hover={false} className="p-6">
+            <div className="mb-4 flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/20">
-                <Icon name="sparkles" className="h-[18px] w-[18px] text-accent-soft" />
+                <Icon name="sparkles" className="h-4 w-4 text-accent" />
               </span>
               <div>
-                <h3 className="text-base font-semibold text-white">Asistente de IA</h3>
-                <p className="text-xs text-white/45">Modelo, recomendaciones y chat</p>
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-white">Asistente y Parseo</h3>
+                <p className="font-mono text-[10px] text-white/45">Modelos LLM para tareas y confort ambiental</p>
               </div>
             </div>
 
-            <div className="space-y-4">
-              <Field label="Modelo activo" hint="También puedes cambiarlo desde el selector en la pantalla del Asistente.">
+            <div className="space-y-3.5">
+              <Field label="Modelo Activo">
                 <ModelSelector block />
               </Field>
-              <Field label="API Key de OpenRouter" hint="Para los modelos Gemini, GPT y Llama.">
+              <Field label="API Key OpenRouter" hint="Requerido para Gemini, GPT y parseo de voz.">
                 <SecretInput value={form.openrouterApiKey} onChange={set('openrouterApiKey')} placeholder="sk-or-v1-…" />
               </Field>
-              <Field label="API Key de Anthropic" hint="Solo para los modelos Claude. Nunca se envía a ThingsBoard.">
+              <Field label="API Key Anthropic" hint="Para modelos Claude. Comunicación directa cifrada.">
                 <SecretInput value={form.anthropicApiKey} onChange={set('anthropicApiKey')} placeholder="sk-ant-…" />
               </Field>
 
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+              <div className="tactile-well flex items-center justify-between gap-3 p-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-white/75">Alertas automáticas</p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-white/40">
-                    Aviso en pantalla y notificación con un consejo de la IA cuando una métrica llega a
-                    nivel alto o crítico.
+                  <p className="font-mono text-xs font-semibold text-white/85 uppercase">Alertas Automáticas</p>
+                  <p className="mt-0.5 font-mono text-[10px] text-white/40">
+                    Notificaciones con diagnóstico IA al superar umbrales críticos.
                   </p>
                 </div>
                 <Toggle
@@ -177,12 +176,11 @@ export default function Settings({ onConnected }) {
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+              <div className="tactile-well flex items-center justify-between gap-3 p-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-white/75">Ventanas de concentración</p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-white/40">
-                    Avisa cuando tu entorno lleve 10 minutos en condiciones óptimas y te
-                    sugiere una tarea que exija concentración.
+                  <p className="font-mono text-xs font-semibold text-white/85 uppercase">Ventanas de Concentración</p>
+                  <p className="mt-0.5 font-mono text-[10px] text-white/40">
+                    Detección de 10 min en condiciones óptimas para sugerir tareas.
                   </p>
                 </div>
                 <Toggle
@@ -191,35 +189,39 @@ export default function Settings({ onConnected }) {
                 />
               </div>
             </div>
-          </GlassCard>
+          </TactileCard>
 
-          <GlassCard className="p-6">
-            <h3 className="mb-3 text-sm font-semibold text-white">Token de acceso del dispositivo</h3>
-            <Field label="Access Token (MQTT del ESP32)" hint="Referencia del token usado por el ESP32 para publicar.">
-              <input className={`${inputCls} font-mono text-[11px]`} value={form.deviceAccessToken} onChange={set('deviceAccessToken')} data-selectable />
+          <TactileCard index="03" title="TELEMETRÍA ESP32" hover={false} className="p-4">
+            <Field label="Token MQTT del Dispositivo" hint="Credencial del ESP32 en ThingsBoard.">
+              <input className={inputCls} value={form.deviceAccessToken} onChange={set('deviceAccessToken')} data-selectable />
             </Field>
-          </GlassCard>
+          </TactileCard>
 
           {result && (
-            <GlassCard className={`flex items-start gap-2.5 p-4 text-sm ${result.ok ? 'text-status-good' : 'text-status-bad'}`}>
+            <TactileCard
+              hover={false}
+              className={`flex items-start gap-2.5 p-3.5 font-mono text-xs ${
+                result.ok ? 'border-status-good/40 bg-[#101915] text-status-good' : 'border-status-bad/40 bg-[#1A1114] text-status-bad'
+              }`}
+            >
               <Icon name={result.ok ? 'check' : 'alert'} className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{result.message}</span>
-            </GlassCard>
+            </TactileCard>
           )}
 
           <div className="flex gap-3">
             <button
               onClick={handleSave}
-              className="flex-1 rounded-xl border border-white/10 bg-white/5 py-2.5 text-sm font-semibold text-white/85 transition-colors hover:bg-white/10"
+              className="tactile-btn flex-1 py-2.5 font-mono text-xs font-semibold text-white/85 hover:text-white"
             >
-              Guardar configuración
+              Guardar Configuración
             </button>
             {settings.jwt && settings.deviceId && (
               <button
                 onClick={onConnected}
-                className="flex-1 rounded-xl bg-accent py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
+                className="tactile-btn flex-1 border-accent/40 bg-accent/20 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent hover:text-white"
               >
-                Ir al Dashboard
+                Ir a Consola
               </button>
             )}
           </div>

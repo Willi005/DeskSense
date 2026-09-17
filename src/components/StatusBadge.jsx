@@ -1,25 +1,31 @@
-import { useSettings } from '../context/SettingsContext'
+import { memo } from 'react'
 
-// Subtle, low-saturation status pill. Color is paired with a text label so
-// meaning is never conveyed by color alone (a11y: color-not-only).
-export default function StatusBadge({ level, label }) {
-  const { settings } = useSettings()
-  const light = settings.theme === 'light'
+/**
+ * Indicador de estado ambiental tipo micro-LED de hardware.
+ * Combina un LED brillante con texto técnico en tipografía monospace.
+ */
+function StatusBadge({ level, label }) {
   const text = label ?? level?.label ?? ''
-  // En claro usa la variante oscura del nivel para legibilidad, con un fondo y
-  // borde algo más presentes sobre el vidrio blanco.
-  const color = (light && level?.light) || level?.color || '#8A93A6'
+  const color = level?.color || '#FF6E00'
+
   return (
     <span
-      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-[#101114] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider"
       style={{
         color,
-        backgroundColor: `${color}${light ? '24' : '1A'}`,
-        border: `1px solid ${color}${light ? '55' : '33'}`,
+        borderColor: `${color}40`,
       }}
     >
-      <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-      {text}
+      <span
+        className="h-1.5 w-1.5 shrink-0 rounded-full"
+        style={{
+          backgroundColor: color,
+          boxShadow: `0 0 6px ${color}99`,
+        }}
+      />
+      <span>{text}</span>
     </span>
   )
 }
+
+export default memo(StatusBadge)

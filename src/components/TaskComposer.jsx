@@ -111,22 +111,22 @@ export default function TaskComposer({ onCreate }) {
 
   return (
     <div>
-      <form onSubmit={submit} className="glass flex items-center gap-2 rounded-2xl px-4 py-3">
-        <Icon name="sparkles" className="h-5 w-5 shrink-0 text-accent-soft" />
+      <form onSubmit={submit} className="tactile-card flex items-center gap-2 rounded-2xl border border-white/[0.05] bg-[#141519] px-4 py-3">
+        <Icon name="sparkles" className="h-5 w-5 shrink-0 text-accent" />
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Describe una tarea: «mañana terminar el informe de redes, alta prioridad, 2 horas»"
+          placeholder="Describe una tarea: «mañana terminar informe, alta prioridad, 2 horas»"
           aria-label="Nueva tarea"
-          className="min-w-0 flex-1 bg-transparent text-sm text-white/90 outline-none placeholder:text-white/35"
+          className="min-w-0 flex-1 bg-transparent font-mono text-xs text-white/90 outline-none placeholder:text-white/35"
         />
         <button
           type="button"
           onClick={toggleRecording}
           disabled={busy && !recording}
           aria-label={recording ? 'Detener grabación' : 'Dictar tarea'}
-          className={`rounded-xl p-2 transition-colors ${
-            recording ? 'bg-status-bad/20 text-status-bad' : 'text-white/50 hover:bg-white/5 hover:text-white/90'
+          className={`tactile-btn flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${
+            recording ? 'border-status-bad/50 bg-status-bad/20 text-status-bad animate-pulse' : 'text-white/50 hover:text-white'
           }`}
         >
           <Icon name="mic" className="h-4 w-4" />
@@ -134,12 +134,12 @@ export default function TaskComposer({ onCreate }) {
         <button
           type="submit"
           disabled={!input.trim() || busy}
-          className="rounded-xl bg-white/10 px-3 py-1.5 text-sm text-white/90 transition-colors hover:bg-white/15 disabled:opacity-40"
+          className="tactile-btn px-3 py-1.5 font-mono text-xs font-semibold text-accent hover:border-accent/40 disabled:opacity-40"
         >
           {busy ? 'Interpretando…' : 'Agregar'}
         </button>
       </form>
-      {voiceError && <p className="px-1 pt-1 text-xs text-status-bad">{voiceError}</p>}
+      {voiceError && <p className="px-1 pt-1 font-mono text-xs text-status-bad">{voiceError}</p>}
     </div>
   )
 }

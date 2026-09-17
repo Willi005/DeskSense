@@ -1,5 +1,5 @@
 import PageHeader from '../components/PageHeader'
-import GlassCard from '../components/GlassCard'
+import TactileCard from '../components/TactileCard'
 import Icon from '../components/Icon'
 import SensorCard from '../components/SensorCard'
 import PresenceCard from '../components/PresenceCard'
@@ -19,15 +19,17 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
     ? new Date(lastUpdate).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
     : null
 
-  // When nobody is at the desk the device pauses all sensors except presence;
-  // the values shown are the last recorded ones.
+  // Cuando no hay nadie frente al escritorio, el dispositivo pausa la medicion activa
   const paused = presence === false
 
   if (!isConfigured) {
     return (
       <>
-        <PageHeader title="Dashboard" subtitle="Estado ambiental en tiempo real" />
-        <NotConfigured onConfigure={() => onNavigate('settings')} message="Conecta con ThingsBoard desde Configuración para ver la telemetría en vivo del escritorio." />
+        <PageHeader title="Dashboard" subtitle="Telemetría ambiental en tiempo real" />
+        <NotConfigured
+          onConfigure={() => onNavigate('settings')}
+          message="Conecta con ThingsBoard desde Ajustes para activar los módulos de telemetría."
+        />
       </>
     )
   }
@@ -35,66 +37,68 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
   return (
     <>
       <PageHeader
-        title="Dashboard"
+        title="Consola de Telemetría"
         subtitle={
           paused
-            ? 'Monitoreo en pausa · sin presencia'
+            ? 'Monitoreo en pausa · sin presencia en escritorio'
             : updated
-            ? `Última lectura · ${updated}`
-            : 'Esperando primera lectura…'
+            ? `Última sincronización · ${updated}`
+            : 'Esperando primer paquete de datos…'
         }
       />
 
-      {/* Ventana de concentración en curso. La notificación es efímera: sin este
-          aviso permanente, quien no estuviera mirando la pantalla en ese momento
-          no llegaba a saber nunca que su entorno estaba acompañando. */}
+      {/* Ventana de concentración activa con LED esmeralda continuo */}
       {focusPhase === 'active' && !paused && (
-        <GlassCard className="mb-4 flex items-center gap-3 p-3.5 ring-1 ring-status-good/30">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-status-good/15">
-            <Icon name="check" className="h-[18px] w-[18px] text-status-good" />
+        <TactileCard
+          hover={false}
+          className="mb-4 flex flex-row items-center gap-3 border-status-good/30 bg-[#101915] !p-3.5"
+        >
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-status-good/15">
+            <Icon name="check" className="h-4 w-4 text-status-good" />
           </span>
-          <p className="text-sm leading-relaxed text-white/70">
-            <span className="font-medium text-status-good">Ventana de concentración.</span>{' '}
+          <p className="font-mono text-xs leading-relaxed text-white/80">
+            <span className="font-bold text-status-good uppercase tracking-wider">
+              • Ventana de Concentración Activa //
+            </span>{' '}
             {suggestedTask ? (
               <>
-                Tu entorno acompaña ahora mismo. Buen momento para{' '}
-                <span className="font-medium text-white/90">«{suggestedTask.title}»</span>.
+                Entorno en condición óptima. Tarea sugerida:{' '}
+                <span className="font-semibold text-white">«{suggestedTask.title}»</span>.
               </>
             ) : (
-              'Tu entorno acompaña ahora mismo: buen momento para una tarea que exija concentración.'
+              'Entorno en condición óptima sostenida para trabajo profundo.'
             )}
           </p>
-        </GlassCard>
+        </TactileCard>
       )}
 
       {paused && (
-        <GlassCard className="mb-4 flex items-center gap-3 p-3.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.06]">
-            <Icon name="user-x" className="h-[18px] w-[18px] text-white/55" />
+        <TactileCard
+          hover={false}
+          className="mb-4 flex flex-row items-center gap-3 border-white/[0.05] bg-[#121316] !p-3.5"
+        >
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.04]">
+            <Icon name="user-x" className="h-4 w-4 text-white/45" />
           </span>
-          <p className="text-sm leading-relaxed text-white/55">
-            <span className="font-medium text-white/75">Monitoreo en pausa.</span> No hay nadie en el
-            escritorio; el dispositivo solo registra los demás sensores cuando detecta presencia. Los
-            valores mostrados son los últimos registrados.
+          <p className="font-mono text-xs leading-relaxed text-white/50">
+            <span className="font-semibold text-white/75 uppercase tracking-wider">
+              • Monitoreo en Pausa //
+            </span>{' '}
+            Escritorio desocupado. El dispositivo entra en reposo y conserva las últimas lecturas.
           </p>
-        </GlassCard>
+        </TactileCard>
       )}
 
-      {/* Responsive bento:
-          · base (<640px): single column, cards size to content.
-          · sm–lg (640–1023px): balanced 2-column flow (no stretched cards).
-          · lg+ (≥1024px): exact 4×4 bento pinned with col-start/row-start.
-          DOM order is tuned for the 2-col flow; lg positions are explicit so
-          order doesn't affect the bento arrangement. */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:auto-rows-[190px] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[168px] xl:auto-rows-[190px]">
-        {/* Presence — lg: tall & narrow, top-left */}
+      {/* Bento Grid modular táctil */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:auto-rows-[195px] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[172px] xl:auto-rows-[195px]">
+        {/* Módulo 01: Presencia / Radar ultrasónico */}
         <PresenceCard
           present={presence}
           distance={values.distancia}
           className="lg:col-span-1 lg:row-span-2 lg:col-start-1 lg:row-start-1"
         />
 
-        {/* PM2.5 — lg: big square, bottom-left */}
+        {/* Módulo 02: Calidad de Aire PM2.5 con gran pantalla */}
         <SensorCard
           sensorKey="pm25"
           value={values.pm25}
@@ -105,13 +109,43 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
           className="lg:col-span-2 lg:row-span-2 lg:col-start-1 lg:row-start-3"
         />
 
-        {/* Secondary sensors — small blocks */}
-        <SensorCard sensorKey="temperatura" value={values.temperatura} history={history.temperatura} paused={paused} disabled={off('temperatura')} className="lg:col-start-2 lg:row-start-1" />
-        <SensorCard sensorKey="humedad" value={values.humedad} history={history.humedad} paused={paused} disabled={off('humedad')} className="lg:col-start-2 lg:row-start-2" />
-        <SensorCard sensorKey="luz" value={values.luz} history={history.luz} paused={paused} disabled={off('luz')} className="lg:col-start-3 lg:row-start-4" />
-        <SensorCard sensorKey="ruido" value={values.ruido} history={history.ruido} paused={paused} disabled={off('ruido')} className="lg:col-start-4 lg:row-start-4" />
+        {/* Módulos secundarios 03 & 04: Temperatura y Humedad */}
+        <SensorCard
+          sensorKey="temperatura"
+          value={values.temperatura}
+          history={history.temperatura}
+          paused={paused}
+          disabled={off('temperatura')}
+          className="lg:col-start-2 lg:row-start-1"
+        />
+        <SensorCard
+          sensorKey="humedad"
+          value={values.humedad}
+          history={history.humedad}
+          paused={paused}
+          disabled={off('humedad')}
+          className="lg:col-start-2 lg:row-start-2"
+        />
 
-        {/* AI assistant — lg: tallest dominant block (right); sm: full-width */}
+        {/* Módulos secundarios 05 & 06: Luz y Ruido */}
+        <SensorCard
+          sensorKey="luz"
+          value={values.luz}
+          history={history.luz}
+          paused={paused}
+          disabled={off('luz')}
+          className="lg:col-start-3 lg:row-start-4"
+        />
+        <SensorCard
+          sensorKey="ruido"
+          value={values.ruido}
+          history={history.ruido}
+          paused={paused}
+          disabled={off('ruido')}
+          className="lg:col-start-4 lg:row-start-4"
+        />
+
+        {/* Módulo 07: Agente IA ambiental */}
         <RecommendationsCard
           onOpenAssistant={onOpenAssistant}
           className="sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-3 lg:col-start-3 lg:row-start-1"

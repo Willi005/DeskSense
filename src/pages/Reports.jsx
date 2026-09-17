@@ -123,29 +123,33 @@ export default function Reports({ onNavigate }) {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Reportes" subtitle="Cumplimiento de tareas y calidad del entorno">
-        {PERIODS.map((p) => (
-          <button
-            key={p.id}
-            onClick={() => setPeriod(p.id)}
-            aria-pressed={period === p.id}
-            className={`rounded-xl px-3 py-1.5 text-sm transition-colors ${
-              period === p.id
-                ? 'bg-white/[0.10] text-white ring-1 ring-white/10'
-                : 'text-white/55 hover:bg-white/[0.05] hover:text-white/90'
-            }`}
-          >
-            {p.label}
-          </button>
-        ))}
+      <PageHeader title="Reportes de Rendimiento" subtitle="Cumplimiento de tareas y calidad ambiental cruzada">
+        <div className="flex gap-2">
+          {PERIODS.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => setPeriod(p.id)}
+              aria-pressed={period === p.id}
+              className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
+                period === p.id
+                  ? 'border border-accent/40 bg-[#0F1013] text-white shadow-tactile-well font-bold'
+                  : 'tactile-btn text-white/50 hover:text-white'
+              }`}
+            >
+              {p.label.toUpperCase()}
+            </button>
+          ))}
+        </div>
       </PageHeader>
 
       {error && (
-        <p className="glass rounded-2xl px-5 py-4 text-sm text-status-bad">{error}</p>
+        <div className="tactile-card border border-status-bad/30 bg-[#1A1114] px-5 py-4 font-mono text-xs text-status-bad">
+          {error}
+        </div>
       )}
 
       {loading ? (
-        <div className="glass h-48 animate-shimmer rounded-2xl" />
+        <div className="tactile-card h-48 animate-shimmer" />
       ) : (
         <ReportSummary report={report} />
       )}
@@ -154,12 +158,13 @@ export default function Reports({ onNavigate }) {
         <button
           onClick={requestSummary}
           disabled={summarizing || loading}
-          className="rounded-xl bg-white/10 px-4 py-2 text-sm text-white/90 transition-colors hover:bg-white/15 disabled:opacity-40"
+          className="tactile-btn flex items-center gap-2 px-4 py-2 font-mono text-xs font-semibold text-accent hover:border-accent/40 disabled:opacity-40"
         >
-          {summarizing ? 'Analizando…' : 'Resumen del asistente'}
+          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
+          <span>{summarizing ? 'Analizando…' : 'Generar diagnóstico inteligente'}</span>
         </button>
         {summary && (
-          <div className="glass rounded-2xl px-5 py-4 text-sm text-white/80">
+          <div className="tactile-card border border-white/[0.04] bg-[#141519] p-5 font-mono text-sm leading-relaxed text-white/85">
             <Markdown text={summary} />
           </div>
         )}
