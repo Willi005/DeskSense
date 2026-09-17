@@ -5,32 +5,51 @@ export default {
     extend: {
       fontFamily: {
         sans: [
+          'Inter',
           '-apple-system',
           'BlinkMacSystemFont',
           '"SF Pro Display"',
           '"SF Pro Text"',
-          'Inter',
           'system-ui',
           'sans-serif',
         ],
+        mono: [
+          '"JetBrains Mono"',
+          '"Space Mono"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
+        ],
       },
       colors: {
-        // `white` resuelve a una variable CSS para soportar tema claro/oscuro:
-        // en modo claro --w pasa a un tono tinta (slate-900), así todas las
-        // utilidades text-white / bg-white / border-white se invierten solas.
         white: 'rgb(var(--w, 255 255 255) / <alpha-value>)',
-        // Apple system electric blue accent
-        accent: {
-          DEFAULT: '#0A84FF',
-          soft: '#409CFF',
-          deep: '#0066CC',
+        ambient: '#0D0E11',
+        surface: {
+          card: '#15161A',
+          hover: '#1B1C22',
+          well: '#0F1013',
+          border: 'rgba(255, 255, 255, 0.05)',
         },
-        // Low-saturation status colors (visionOS friendly)
+        led: {
+          accent: '#FF6E00',
+          white: '#FFFFFF',
+          off: '#282A30',
+        },
+        // Acento primario ambar estilo DeerFlow / Hardware
+        accent: {
+          DEFAULT: '#FF6E00',
+          soft: '#FF8A33',
+          deep: '#D95A00',
+        },
+        // Semaforos ambientales LED de alto contraste
         status: {
-          good: '#5BD6A6',
-          moderate: '#E8C468',
-          bad: '#E88A8A',
-          severe: '#E06B9A',
+          good: '#10B981',
+          moderate: '#FFB300',
+          bad: '#FF5252',
+          severe: '#E11D48',
         },
       },
       borderRadius: {
@@ -41,8 +60,11 @@ export default {
         xs: '2px',
       },
       boxShadow: {
-        glass: '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-        'glass-lg': '0 16px 48px -8px rgba(0, 0, 0, 0.55)',
+        tactile: '0 4px 8px -1px rgba(0, 0, 0, 0.6), 0 24px 48px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.07)',
+        'tactile-well': 'inset 0 2px 5px rgba(0, 0, 0, 0.85)',
+        'tactile-btn': '0 2px 4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+        glass: '0 4px 8px -1px rgba(0, 0, 0, 0.6), 0 24px 48px -12px rgba(0, 0, 0, 0.85)',
+        'glass-lg': '0 16px 48px -8px rgba(0, 0, 0, 0.75)',
         'inner-glass': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.08)',
       },
       keyframes: {
