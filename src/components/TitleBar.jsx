@@ -1,80 +1,71 @@
 import Icon from './Icon'
 import { useTelemetry } from '../context/TelemetryContext'
-import { useSettings } from '../context/SettingsContext'
-import logoLight from '../assets/logo-light.svg'
 import logoDark from '../assets/logo-dark.svg'
 
-// Cada estado lleva color para tema oscuro (menta/ámbar de baja saturación) y
-// una variante para tema claro: más oscura y saturada para alcanzar el
-// contraste mínimo (≥4.5:1) sobre el fondo claro del chip.
 const STATUS_META = {
-  open: { label: 'En vivo', icon: 'wifi', color: '#5BD6A6', light: '#0066CC' },
-  connecting: { label: 'Conectando…', icon: 'wifi', color: '#E8C468', light: '#B45309' },
-  closed: { label: 'Desconectado', icon: 'wifi-off', color: '#E88A8A', light: '#DC2626' },
-  error: { label: 'Error de conexión', icon: 'wifi-off', color: '#E88A8A', light: '#DC2626' },
-  idle: { label: 'Sin configurar', icon: 'wifi-off', color: '#8A93A6', light: '#475569' },
+  open: { label: 'All systems operational', color: '#FF6E00', dotClass: 'led-glow-amber animate-pulse' },
+  connecting: { label: 'Connecting to broker…', color: '#FFB300', dotClass: 'animate-pulse' },
+  closed: { label: 'Broker offline', color: '#FF5252', dotClass: '' },
+  error: { label: 'Connection error', color: '#FF5252', dotClass: '' },
+  idle: { label: 'Awaiting configuration', color: '#64748B', dotClass: '' },
 }
 
 function WinButton({ name, onClick, danger }) {
   return (
     <button
       onClick={onClick}
-      className={`no-drag flex h-8 w-11 items-center justify-center text-white/60 transition-colors hover:text-white ${
-        danger ? 'hover:bg-red-500/80' : 'hover:bg-white/10'
+      className={`no-drag flex h-7 w-9 items-center justify-center rounded-lg font-mono text-white/50 transition-all ${
+        danger ? 'hover:bg-red-500/80 hover:text-white' : 'hover:bg-white/10 hover:text-white'
       }`}
     >
-      <Icon name={name} className="h-3.5 w-3.5" />
+      <Icon name={name} className="h-3 w-3" />
     </button>
   )
 }
 
 export default function TitleBar() {
   const { status, lastUpdate } = useTelemetry()
-  const { settings } = useSettings()
   const meta = STATUS_META[status] || STATUS_META.idle
-  const light = settings.theme === 'light'
-  const color = light ? meta.light : meta.color
-  // Chip un poco más presente en claro (fondo y borde con más cuerpo).
-  const bgAlpha = light ? '1F' : '14'
-  const borderAlpha = light ? '4D' : '33'
   const api = typeof window !== 'undefined' ? window.electronAPI : null
 
   return (
-    <header className="drag-region flex h-11 shrink-0 items-center justify-between border-b border-white/5 px-4">
+    <header className="drag-region flex h-11 shrink-0 items-center justify-between border-b border-white/[0.05] bg-[#0E0F12]/80 px-4 backdrop-blur-md">
+      {/* Lado izquierdo: Marca técnica del sistema */}
       <div className="flex min-w-0 items-center gap-2.5">
         <img
-          src={light ? logoLight : logoDark}
+          src={logoDark}
           alt="DeskSense"
           draggable={false}
-          className="h-6 w-6 shrink-0 rounded-[7px]"
+          className="h-5 w-5 shrink-0 rounded-[5px]"
         />
-        <span className="truncate text-[13px] font-semibold tracking-tight text-white/85">
-          DeskSense
-        </span>
+        <div className="flex items-center gap-2 font-mono">
+          <span className="text-xs font-bold tracking-wider text-white">
+            DESKSENSE
+          </span>
+          <span className="text-[10px] tracking-widest text-accent">
+            // AIOT WORKSPACE
+          </span>
+          <span className="hidden text-[10px] text-white/30 md:inline">
+            [v1.2.1]
+          </span>
+        </div>
       </div>
 
+      {/* Centro/Derecha: Estado del sistema estilo DeerFlow póster */}
       <div className="flex shrink-0 items-center gap-3">
         <div
-          className="no-drag flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium"
-          style={{
-            color,
-            borderColor: `${color}${borderAlpha}`,
-            backgroundColor: `${color}${bgAlpha}`,
-          }}
+          className="no-drag flex items-center gap-2 rounded-full border border-white/[0.06] bg-[#15161A] px-3 py-1 font-mono text-[11px] tracking-wide text-white/75"
           title={lastUpdate ? `Última lectura: ${new Date(lastUpdate).toLocaleString('es-CL')}` : ''}
         >
-          <Icon name={meta.icon} className="h-3 w-3 shrink-0" />
-          <span className="hidden sm:inline">{meta.label}</span>
-          {status === 'open' && (
-            <span
-              className="ml-0.5 h-1.5 w-1.5 animate-pulse-soft rounded-full"
-              style={{ backgroundColor: color }}
-            />
-          )}
+          <span
+            className={`h-2 w-2 rounded-full ${meta.dotClass}`}
+            style={{ backgroundColor: meta.color }}
+          />
+          <span className="hidden sm:inline font-medium">{meta.label}</span>
         </div>
 
         {api && api.platform !== 'darwin' && (
-          <div className="flex items-center">
+          <div className="flex items-center gap-0.5 ml-2 border-l border-white/[0.05] pl-2">
             <WinButton name="minus" onClick={() => api.minimize()} />
             <WinButton name="square" onClick={() => api.maximize()} />
             <WinButton name="x" onClick={() => api.close()} danger />

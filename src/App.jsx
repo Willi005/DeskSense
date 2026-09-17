@@ -42,11 +42,8 @@ export default function App() {
       <div className="flex min-h-0 flex-1">
         <Sidebar current={page} onNavigate={setPage} />
         <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-2 sm:px-5 lg:px-7">
-          {/* Right margin that mirrors the sidebar width so content sits
-              balanced between equal left/right gutters. It grows with the
-              viewport (full sidebar width on large screens) to avoid cramping
-              the bento on narrower windows. */}
-          <div key={page} className="animate-fade-in lg:mr-24 xl:mr-44 2xl:mr-56">
+          {/* Contenedor principal con centrado y ancho óptimo para bento táctil */}
+          <div key={page} className="animate-fade-in max-w-7xl mx-auto pb-6">
             {page === 'dashboard' && (
               <Dashboard
                 onOpenAssistant={() => setPage('assistant')}
