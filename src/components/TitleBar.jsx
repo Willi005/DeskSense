@@ -54,7 +54,7 @@ export default function TitleBar() {
       {/* Centro/Derecha: Estado del sistema con Nothing Red Dot */}
       <div className="flex shrink-0 items-center gap-3">
         <div
-          className="no-drag flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0C0D10] px-3 py-1 font-mono text-[11px] tracking-wider text-white/80 shadow-tactile-well"
+          className="no-drag flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0C0D10] px-3 py-1 font-mono text-[11px] tracking-wider text-white/80"
           title={lastUpdate ? `Última lectura: ${new Date(lastUpdate).toLocaleString('es-CL')}` : ''}
         >
           <span

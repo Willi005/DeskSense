@@ -19,7 +19,7 @@ function Field({ label, hint, children }) {
 }
 
 const inputCls =
-  'w-full rounded-xl border border-white/[0.08] bg-[#0F1013] px-3.5 py-2 font-mono text-xs text-white/90 placeholder-white/30 outline-none transition-colors focus:border-accent shadow-tactile-well'
+  'w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-white/90 placeholder-white/30 outline-none transition-colors focus:border-white/40 focus:bg-white/[0.06]'
 
 function SecretInput({ value, onChange, placeholder }) {
   const [show, setShow] = useState(false)
@@ -80,24 +80,21 @@ export default function Settings({ onConnected }) {
 
   const handleSave = () => {
     update({ ...form, aiModelId: settings.aiModelId })
-    setResult({ ok: true, message: 'Configuración de chasis guardada.' })
+    setResult({ ok: true, message: 'Configuración guardada correctamente.' })
   }
 
   return (
-    <>
+    <div className="max-w-6xl space-y-8">
       <PageHeader title="Ajustes del Sistema" subtitle="Parámetros de broker ThingsBoard, inferencia IA y telemetría" />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {/* ThingsBoard */}
-        <TactileCard index="01" title="BROKER THINGSBOARD" hover={false} className="p-6">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/20">
-              <Icon name="wifi" className="h-4 w-4 text-accent" />
-            </span>
-            <div>
-              <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-white">Servidor MQTT / REST</h3>
-              <p className="font-mono text-[10px] text-white/45">Recepción de telemetría del ESP32</p>
-            </div>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        {/* Columna 1: Broker ThingsBoard */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5 font-mono">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-white">
+              // 01 BROKER THINGSBOARD
+            </h2>
+            <span className="text-[10px] text-white/40">MQTT / REST</span>
           </div>
 
           <div className="space-y-3.5">
@@ -117,7 +114,7 @@ export default function Settings({ onConnected }) {
             <button
               onClick={handleConnect}
               disabled={connecting || !form.tbPassword}
-              className="tactile-btn flex w-full items-center justify-center gap-2 border-accent/40 bg-[#141519] py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent hover:text-white disabled:opacity-40"
+              className="tactile-btn flex w-full items-center justify-center gap-2 border-white/20 bg-white/10 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black disabled:opacity-40"
             >
               <Icon name={connecting ? 'loader' : 'key'} className={`h-3.5 w-3.5 ${connecting ? 'animate-spin' : ''}`} />
               <span>{connecting ? 'Conectando…' : 'Autenticar y Obtener Token'}</span>
@@ -137,19 +134,16 @@ export default function Settings({ onConnected }) {
               <input className={inputCls} value={form.deviceId} onChange={set('deviceId')} placeholder="UUID del dispositivo" data-selectable />
             </Field>
           </div>
-        </TactileCard>
+        </section>
 
-        {/* Asistente IA + Configuración local */}
-        <div className="space-y-4">
-          <TactileCard index="02" title="MOTOR DE INFERENCIA IA" hover={false} className="p-6">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/20">
-                <Icon name="sparkles" className="h-4 w-4 text-accent" />
-              </span>
-              <div>
-                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-white">Asistente y Parseo</h3>
-                <p className="font-mono text-[10px] text-white/45">Modelos LLM para tareas y confort ambiental</p>
-              </div>
+        {/* Columna 2: Inferencia IA + Telemetría */}
+        <section className="space-y-6">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5 font-mono">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-white">
+                // 02 MOTOR DE INFERENCIA IA
+              </h2>
+              <span className="text-[10px] text-white/40">LLM AGENT</span>
             </div>
 
             <div className="space-y-3.5">
@@ -163,7 +157,10 @@ export default function Settings({ onConnected }) {
                 <SecretInput value={form.anthropicApiKey} onChange={set('anthropicApiKey')} placeholder="sk-ant-…" />
               </Field>
 
-              <div className="tactile-well flex items-center justify-between gap-3 p-3">
+              <div
+                onClick={() => setForm((f) => ({ ...f, alertsEnabled: f.alertsEnabled === false }))}
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+              >
                 <div className="min-w-0">
                   <p className="font-mono text-xs font-semibold text-white/85 uppercase">Alertas Automáticas</p>
                   <p className="mt-0.5 font-mono text-[10px] text-white/40">
@@ -176,7 +173,10 @@ export default function Settings({ onConnected }) {
                 />
               </div>
 
-              <div className="tactile-well flex items-center justify-between gap-3 p-3">
+              <div
+                onClick={() => setForm((f) => ({ ...f, focusEnabled: f.focusEnabled === false }))}
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+              >
                 <div className="min-w-0">
                   <p className="font-mono text-xs font-semibold text-white/85 uppercase">Ventanas de Concentración</p>
                   <p className="mt-0.5 font-mono text-[10px] text-white/40">
@@ -189,44 +189,48 @@ export default function Settings({ onConnected }) {
                 />
               </div>
             </div>
-          </TactileCard>
+          </div>
 
-          <TactileCard index="03" title="TELEMETRÍA ESP32" hover={false} className="p-4">
+          <div className="space-y-3 pt-2">
+            <div className="border-b border-white/[0.08] pb-2.5 font-mono">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-white">
+                // 03 TELEMETRÍA ESP32
+              </h2>
+            </div>
             <Field label="Token MQTT del Dispositivo" hint="Credencial del ESP32 en ThingsBoard.">
               <input className={inputCls} value={form.deviceAccessToken} onChange={set('deviceAccessToken')} data-selectable />
             </Field>
-          </TactileCard>
+          </div>
 
           {result && (
-            <TactileCard
-              hover={false}
-              className={`flex items-start gap-2.5 p-3.5 font-mono text-xs ${
-                result.ok ? 'border-status-good/40 bg-[#101915] text-status-good' : 'border-status-bad/40 bg-[#1A1114] text-status-bad'
+            <div
+              className={`flex items-start gap-2.5 rounded-xl border p-3.5 font-mono text-xs ${
+                result.ok ? 'border-white/20 bg-white/5 text-white' : 'border-status-bad/40 bg-status-bad/10 text-status-bad'
               }`}
             >
               <Icon name={result.ok ? 'check' : 'alert'} className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{result.message}</span>
-            </TactileCard>
+            </div>
           )}
 
-          <div className="flex gap-3">
+          <div className="flex gap-3 pt-2">
             <button
               onClick={handleSave}
-              className="tactile-btn flex-1 py-2.5 font-mono text-xs font-semibold text-white/85 hover:text-white"
+              className="tactile-btn flex-1 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black"
             >
               Guardar Configuración
             </button>
             {settings.jwt && settings.deviceId && (
               <button
                 onClick={onConnected}
-                className="tactile-btn flex-1 border-accent/40 bg-accent/20 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-accent hover:bg-accent hover:text-white"
+                className="tactile-btn flex-1 border-white/20 bg-white/10 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-black"
               >
                 Ir a Consola
               </button>
             )}
           </div>
-        </div>
+        </section>
       </div>
-    </>
+    </div>
   )
 }

@@ -70,12 +70,12 @@ export default {
         xs: '2px',
       },
       boxShadow: {
-        tactile: '0 4px 8px -1px rgba(0, 0, 0, 0.6), 0 24px 48px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.07)',
-        'tactile-well': 'inset 0 2px 5px rgba(0, 0, 0, 0.85)',
-        'tactile-btn': '0 2px 4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-        glass: '0 4px 8px -1px rgba(0, 0, 0, 0.6), 0 24px 48px -12px rgba(0, 0, 0, 0.85)',
-        'glass-lg': '0 16px 48px -8px rgba(0, 0, 0, 0.75)',
-        'inner-glass': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.08)',
+        tactile: 'none',
+        'tactile-well': 'none',
+        'tactile-btn': 'none',
+        glass: 'none',
+        'glass-lg': 'none',
+        'inner-glass': 'none',
       },
       keyframes: {
         'fade-in': {

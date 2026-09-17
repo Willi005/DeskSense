@@ -27,7 +27,7 @@ export default function Sidebar({ current, onNavigate }) {
               aria-current={active ? 'page' : undefined}
               className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 font-mono transition-all duration-150 lg:px-3.5 ${
                 active
-                  ? 'border border-white/30 bg-[#000000] text-white shadow-tactile-well'
+                  ? 'border border-white/30 bg-white/10 text-white'
                   : 'tactile-btn text-white/45 hover:text-white/90'
               }`}
             >
@@ -54,14 +54,8 @@ export default function Sidebar({ current, onNavigate }) {
         })}
       </nav>
 
-      {/* Módulo de microcontrolador transparente Nothing OS */}
+      {/* Módulo de microcontrolador minimalista Nothing OS */}
       <div className="relative mt-auto hidden rounded-xl border border-white/10 bg-[#0C0D10]/80 p-3 font-mono backdrop-blur-md lg:block overflow-hidden">
-        {/* Micro-tornillos de esquinas */}
-        <span className="glyph-screw !top-1.5 !left-1.5" />
-        <span className="glyph-screw !top-1.5 !right-1.5" />
-        <span className="glyph-screw !bottom-1.5 !left-1.5" />
-        <span className="glyph-screw !bottom-1.5 !right-1.5" />
-
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-1.5 text-[10px] font-bold text-white">
             <span className="h-1.5 w-1.5 rounded-full bg-white led-glow-glyph animate-pulse" />

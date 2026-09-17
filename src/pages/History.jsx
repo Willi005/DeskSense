@@ -105,73 +105,71 @@ export default function History({ onNavigate }) {
         </button>
       </PageHeader>
 
-      {/* Selector de rango estilo panel de instrumentación */}
-      <TactileCard hover={false} className="mb-5 !p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-semibold text-accent uppercase tracking-wider mr-2">
-              VENTANA TEMPORAL:
-            </span>
-            {PRESETS.map((p) => (
-              <button
-                key={p.id}
-                onClick={() => {
-                  setCustom(false)
-                  setPreset(p.id)
-                }}
-                className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
-                  !custom && preset === p.id
-                    ? 'border border-accent/40 bg-[#0F1013] text-white shadow-tactile-well font-bold'
-                    : 'tactile-btn text-white/50 hover:text-white'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
+      {/* Selector de rango estilo Nothing OS minimalista */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-2 font-mono text-xs font-bold uppercase tracking-widest text-white/70">
+            // VENTANA TEMPORAL:
+          </span>
+          {PRESETS.map((p) => (
             <button
-              onClick={() => setCustom(true)}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
-                custom
-                  ? 'border border-accent/40 bg-[#0F1013] text-white shadow-tactile-well font-bold'
-                  : 'tactile-btn text-white/50 hover:text-white'
+              key={p.id}
+              onClick={() => {
+                setCustom(false)
+                setPreset(p.id)
+              }}
+              className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
+                !custom && preset === p.id
+                  ? 'border border-white bg-white font-bold text-black'
+                  : 'tactile-btn text-white/60 hover:text-white'
               }`}
             >
-              <Icon name="calendar" className="h-3.5 w-3.5 text-accent" />
-              <span>PERSONALIZADO</span>
+              {p.label}
+            </button>
+          ))}
+          <button
+            onClick={() => setCustom(true)}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
+              custom
+                ? 'border border-white bg-white font-bold text-black'
+                : 'tactile-btn text-white/60 hover:text-white'
+            }`}
+          >
+            <Icon name="calendar" className="h-3.5 w-3.5" />
+            <span>PERSONALIZADO</span>
+          </button>
+        </div>
+
+        {custom && (
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-white/60">
+            <input
+              type="datetime-local"
+              value={start}
+              onChange={(e) => setStart(e.target.value)}
+              className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-white/85 outline-none focus:border-white/40 [color-scheme:dark]"
+            />
+            <span className="text-white/30">→</span>
+            <input
+              type="datetime-local"
+              value={end}
+              onChange={(e) => setEnd(e.target.value)}
+              className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-white/85 outline-none focus:border-white/40 [color-scheme:dark]"
+            />
+            <button
+              onClick={load}
+              className="tactile-btn border-white/20 bg-white/10 px-3 py-1.5 font-mono text-xs font-bold text-white hover:bg-white hover:text-black"
+            >
+              Aplicar
             </button>
           </div>
-
-          {custom && (
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-white/60">
-              <input
-                type="datetime-local"
-                value={start}
-                onChange={(e) => setStart(e.target.value)}
-                className="rounded-lg border border-white/[0.08] bg-[#0F1013] px-2.5 py-1.5 text-white/85 outline-none focus:border-accent [color-scheme:dark]"
-              />
-              <span className="text-white/30">→</span>
-              <input
-                type="datetime-local"
-                value={end}
-                onChange={(e) => setEnd(e.target.value)}
-                className="rounded-lg border border-white/[0.08] bg-[#0F1013] px-2.5 py-1.5 text-white/85 outline-none focus:border-accent [color-scheme:dark]"
-              />
-              <button
-                onClick={load}
-                className="tactile-btn bg-accent/20 border-accent/40 px-3 py-1.5 font-mono text-xs font-semibold text-accent hover:bg-accent hover:text-white"
-              >
-                Aplicar
-              </button>
-            </div>
-          )}
-        </div>
-      </TactileCard>
+        )}
+      </div>
 
       {error && (
-        <TactileCard hover={false} className="mb-5 flex items-center gap-2 border-status-bad/30 bg-[#191114] !p-4 font-mono text-xs text-status-bad">
+        <div className="mb-5 flex items-center gap-2 rounded-xl border border-status-bad/30 bg-status-bad/10 p-4 font-mono text-xs text-status-bad">
           <Icon name="alert" className="h-4 w-4" />
           <span>{error}</span>
-        </TactileCard>
+        </div>
       )}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

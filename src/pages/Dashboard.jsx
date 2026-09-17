@@ -53,7 +53,7 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
           hover={false}
           className="mb-4 flex flex-row items-center gap-3 border-white/20 bg-[#0C0D10]/90 !p-3.5"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white shadow-tactile-well">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white">
             <Icon name="check" className="h-4 w-4 text-white" />
           </span>
           <p className="font-mono text-xs leading-relaxed text-white/80">
