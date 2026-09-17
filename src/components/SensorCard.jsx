@@ -1,8 +1,9 @@
 import { memo } from 'react'
 import TactileCard from './TactileCard'
 import Icon from './Icon'
+import GlyphStrip from './GlyphStrip'
+import GlyphAudioVisualizer from './GlyphAudioVisualizer'
 import DotSparkline from './DotSparkline'
-import AudioWaveVisualizer from './AudioWaveVisualizer'
 import { SENSORS, classify, formatValue } from '../lib/sensors'
 
 const SENSOR_INDEXES = {
@@ -11,6 +12,14 @@ const SENSOR_INDEXES = {
   humedad: '04',
   luz: '05',
   ruido: '06',
+}
+
+const SENSOR_RANGES = {
+  temperatura: { min: 10, max: 35 },
+  humedad: { min: 0, max: 100 },
+  luz: { min: 0, max: 100 },
+  ruido: { min: 30, max: 85 },
+  pm25: { min: 0, max: 80 },
 }
 
 function SensorCard({
@@ -78,17 +87,28 @@ function SensorCard({
         )}
       </div>
 
-      {/* Area visualizadora en matriz de puntos LED dentro de well táctil */}
-      <div className="tactile-well mt-3 flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2 py-1.5">
+      {/* Area visualizadora: Tira Glyph instantánea + micro-matriz temporal */}
+      <div className="tactile-well mt-3 flex min-h-0 flex-1 flex-col justify-center overflow-hidden px-2.5 py-2">
         {sensorKey === 'ruido' ? (
-          <AudioWaveVisualizer dbValue={value} color={level.color} />
+          <GlyphAudioVisualizer dbValue={value} color={level.color} />
         ) : (
-          <DotSparkline
-            data={history}
-            color={level.color}
-            cols={large ? 48 : 30}
-            rows={large ? 12 : 8}
-          />
+          <>
+            <GlyphStrip
+              value={value}
+              min={SENSOR_RANGES[sensorKey]?.min ?? 0}
+              max={SENSOR_RANGES[sensorKey]?.max ?? 100}
+              color={level.color}
+              className="mb-1.5 w-full shrink-0"
+            />
+            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+              <DotSparkline
+                data={history}
+                color={level.color}
+                cols={large ? 48 : 30}
+                rows={large ? 10 : 7}
+              />
+            </div>
+          </>
         )}
       </div>
 
