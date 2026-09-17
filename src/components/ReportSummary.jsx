@@ -1,6 +1,6 @@
+import { memo } from 'react'
 import { LEVELS } from '../lib/sensors'
 
-// Traduce el índice 0–100 a un nivel, con los mismos cortes que levelAt.
 function indexLevel(index) {
   if (index == null) return LEVELS.unknown
   if (index >= 84) return LEVELS.good
@@ -9,19 +9,25 @@ function indexLevel(index) {
   return LEVELS.severe
 }
 
-function StatCard({ label, value, caption, color }) {
+function StatCard({ index, label, value, caption, color }) {
   return (
-    <div className="glass rounded-2xl px-5 py-4">
-      <p className="text-xs uppercase tracking-wider text-white/40">{label}</p>
-      <p className="mt-2 text-3xl font-semibold tnum" style={color ? { color } : undefined}>
+    <div className="tactile-card flex flex-col justify-between p-5">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">{label}</span>
+        {index && <span className="font-mono text-[10px] font-bold text-accent">{index}</span>}
+      </div>
+      <p
+        className="font-matrix mt-3 text-3xl font-bold tracking-tight text-white"
+        style={color ? { color } : undefined}
+      >
         {value}
       </p>
-      {caption && <p className="mt-1 text-xs text-white/45">{caption}</p>}
+      {caption && <p className="mt-1 font-mono text-[11px] text-white/45">{caption}</p>}
     </div>
   )
 }
 
-export default function ReportSummary({ report }) {
+function ReportSummary({ report }) {
   const { completion, environment, focus, pattern } = report
   const level = indexLevel(environment.index)
 
@@ -29,41 +35,61 @@ export default function ReportSummary({ report }) {
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
-          label="Cumplimiento"
-          value={`${completion.percent} %`}
+          index="01"
+          label="Tasa Cumplimiento"
+          value={`${completion.percent}%`}
           caption={`${completion.done} de ${completion.total} tareas`}
         />
         <StatCard
-          label="Índice de entorno"
-          // Sin datos no es lo mismo que un entorno pésimo: nunca se muestra 0.
-          value={environment.index == null ? 'Sin datos' : environment.index}
+          index="02"
+          label="Índice de Entorno"
+          value={environment.index == null ? '—' : environment.index}
           caption={level.label}
           color={environment.index == null ? undefined : level.color}
         />
         <StatCard
-          label="Concentración"
+          index="03"
+          label="Ventanas de Enfoque"
           value={focus.count}
-          caption={`${focus.totalMinutes} min en total`}
+          caption={`${focus.totalMinutes} min totales en óptimo`}
         />
       </div>
 
-      <div className="glass rounded-2xl px-5 py-4">
-        <p className="text-xs uppercase tracking-wider text-white/40">Aprovechamiento del enfoque</p>
-        <p className="mt-2 text-sm text-white/85">{focus.headline}</p>
-        <p className="mt-2 text-[11px] leading-relaxed text-white/35">
+      <div className="tactile-card border border-white/[0.04] bg-[#141519] p-5">
+        <div className="flex items-center gap-2 border-b border-white/[0.04] pb-2 font-mono text-xs font-semibold text-accent uppercase tracking-wider">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <span>// APROVECHAMIENTO DEL ENFOQUE</span>
+        </div>
+        <p className="mt-3 font-mono text-sm leading-relaxed text-white/85">{focus.headline}</p>
+        <p className="mt-2 font-mono text-[11px] leading-relaxed text-white/35">
           Relaciona cada ventana de concentración con la tarea profunda que se sugirió en
           ella. Que la tarea acabara completándose no implica que la ventana fuera la causa.
         </p>
       </div>
 
-      <div className="glass rounded-2xl px-5 py-4">
-        <p className="text-xs uppercase tracking-wider text-white/40">Patrón observado</p>
-        <p className="mt-2 text-sm text-white/85">{pattern.headline}</p>
-        <p className="mt-2 text-[11px] leading-relaxed text-white/35">
-          Patrón observado sobre las tareas del período. No constituye una correlación
-          estadística: la cantidad de datos no lo permite.
-        </p>
+      <div className="tactile-card border border-white/[0.04] bg-[#141519] p-5">
+        <div className="flex items-center gap-2 border-b border-white/[0.04] pb-2 font-mono text-xs font-semibold text-accent uppercase tracking-wider">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <span>// PATRÓN OBSERVADO</span>
+        </div>
+        <p className="mt-3 font-mono text-sm leading-relaxed text-white/85">{pattern.headline}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {Object.entries(pattern.byLevel || {}).map(([lvlKey, count]) => {
+            const lvl = LEVELS[lvlKey] || LEVELS.unknown
+            return (
+              <span
+                key={lvlKey}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-white/[0.05] bg-[#0F1013] px-2.5 py-1 font-mono text-xs text-white/70"
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: lvl.color }} />
+                <span>{lvl.label}: {count}</span>
+              </span>
+            )
+          })}
+        </div>
       </div>
     </div>
   )
 }
+
+export default memo(ReportSummary)

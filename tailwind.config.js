@@ -5,45 +5,73 @@ export default {
     extend: {
       fontFamily: {
         sans: [
+          'Inter',
           '-apple-system',
           'BlinkMacSystemFont',
           '"SF Pro Display"',
           '"SF Pro Text"',
-          'Inter',
           'system-ui',
           'sans-serif',
         ],
+        mono: [
+          '"JetBrains Mono"',
+          '"Space Mono"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
+        ],
       },
       colors: {
-        // `white` resuelve a una variable CSS para soportar tema claro/oscuro:
-        // en modo claro --w pasa a un tono tinta (slate-900), así todas las
-        // utilidades text-white / bg-white / border-white se invierten solas.
         white: 'rgb(var(--w, 255 255 255) / <alpha-value>)',
-        // Apple system electric blue accent
+        ambient: '#000000',
+        surface: {
+          card: '#0D0E11',
+          hover: '#141519',
+          well: '#050608',
+          border: 'rgba(255, 255, 255, 0.08)',
+        },
+        nothing: {
+          red: '#E52E2E',
+        },
+        glyph: {
+          led: '#FFFFFF',
+          off: '#15161A',
+          bar: '#22242B',
+        },
+        led: {
+          accent: '#FFFFFF',
+          white: '#FFFFFF',
+          yellow: '#FACC15',
+          red: '#E52E2E',
+          off: '#15161A',
+        },
+        // Acento monocromatico Nothing
         accent: {
-          DEFAULT: '#0A84FF',
-          soft: '#409CFF',
-          deep: '#0066CC',
+          DEFAULT: '#FFFFFF',
+          soft: '#F4F4F5',
+          deep: '#D4D4D8',
         },
-        // Low-saturation status colors (visionOS friendly)
+        // Niveles de estado: Blanco (Optimo), Amarillo (Aviso), Rojo Nothing (Alarma)
         status: {
-          good: '#5BD6A6',
-          moderate: '#E8C468',
-          bad: '#E88A8A',
-          severe: '#E06B9A',
+          good: '#FFFFFF',
+          moderate: '#FACC15',
+          bad: '#E52E2E',
+          severe: '#DC2626',
         },
-      },
-      borderRadius: {
-        '4xl': '2rem',
-        '5xl': '2.5rem',
       },
       backdropBlur: {
         xs: '2px',
       },
       boxShadow: {
-        glass: '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-        'glass-lg': '0 16px 48px -8px rgba(0, 0, 0, 0.55)',
-        'inner-glass': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.08)',
+        tactile: 'none',
+        'tactile-well': 'none',
+        'tactile-btn': 'none',
+        glass: 'none',
+        'glass-lg': 'none',
+        'inner-glass': 'none',
       },
       keyframes: {
         'fade-in': {

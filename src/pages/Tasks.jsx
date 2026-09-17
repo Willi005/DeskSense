@@ -40,9 +40,9 @@ export default function Tasks() {
       <div className="flex justify-end">
         <button
           onClick={() => setCreating(true)}
-          className="text-xs text-white/50 underline-offset-4 transition-colors hover:text-white/80 hover:underline"
+          className="font-mono text-xs uppercase tracking-wider text-white/45 underline-offset-4 transition-colors hover:text-white hover:underline"
         >
-          Agregar sin asistente
+          // Agregar sin asistente
         </button>
       </div>
 
@@ -53,8 +53,8 @@ export default function Tasks() {
       ].map((group) =>
         group.items.length ? (
           <section key={group.label} className="space-y-2">
-            <h2 className="px-1 text-xs font-medium uppercase tracking-wider text-white/40">
-              {group.label}
+            <h2 className="px-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-white/40">
+              // {group.label}
             </h2>
             <ul className="space-y-2">
               {group.items.map((task) => (
@@ -72,7 +72,7 @@ export default function Tasks() {
       )}
 
       {!tasks.length && (
-        <p className="glass rounded-2xl px-5 py-8 text-center text-sm text-white/45">
+        <p className="tactile-card rounded-sm px-5 py-8 text-center font-mono text-xs text-white/45">
           Todavía no hay tareas. Describe una arriba y el asistente la ordenará por ti.
         </p>
       )}

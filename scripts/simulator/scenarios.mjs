@@ -39,39 +39,45 @@ const RANGES = {
   },
 }
 
-// La jornada recorre el día: arranca fresca, se degrada hacia la tarde y se
-// recupera al final. Se expresa como una lista de tramos por fracción del día.
-const WORKDAY = [
-  { until: 0.25, scenario: 'optimo' },
-  { until: 0.5, scenario: 'degradado' },
-  { until: 0.7, scenario: 'critico' },
-  { until: 0.85, scenario: 'degradado' },
-  { until: 1, scenario: 'optimo' },
+// La jornada recorre un ciclo dinámico: arranca en óptimo, transiciona hacia
+// moderado/degradado, escala a crítico/alerta y se recupera de vuelta a óptimo.
+// Esto permite verificar la respuesta reactiva táctil de todos los dashboards.
+export const WORKDAY = [
+  { until: 0.25, scenario: 'optimo', label: 'ÓPTIMO' },
+  { until: 0.50, scenario: 'degradado', label: 'MODERADO' },
+  { until: 0.75, scenario: 'critico', label: 'CRÍTICO' },
+  { until: 0.90, scenario: 'degradado', label: 'RECUPERACIÓN' },
+  { until: 1.00, scenario: 'optimo', label: 'ÓPTIMO' },
 ]
 
-// Ticks que dura una jornada simulada completa (8 h a una muestra cada 3 s).
-const WORKDAY_TICKS = (8 * 60 * 60) / 3
+// Ticks que dura un ciclo de jornada dinámico en tiempo real (60 ticks = 180 s = 3 min a 3 s/tick).
+// Permite observar en vivo la transición periódica entre óptimo, moderado y malo.
+export const DEFAULT_CYCLE_TICKS = 60
+export const LONG_WORKDAY_TICKS = (8 * 60 * 60) / 3 // 9600 ticks para modo acelerado de 8 horas
 
 function pick([min, max], rng) {
   return min + (max - min) * rng()
 }
 
-// Deriva suave y determinista, para que los valores se muevan en vez de saltar.
+// Deriva suave y determinista, para que los valores se muevan de forma orgánica.
 function drift(tick, amplitude) {
-  return Math.sin(tick / 40) * amplitude
+  return Math.sin(tick / 8) * amplitude
 }
 
 function clamp(value, [min, max]) {
   return Math.min(max, Math.max(min, value))
 }
 
-export function sampleScenario(name, tick, rng = Math.random) {
+export function sampleScenario(name, tick, rng = Math.random, cycleTicks = null) {
   let ranges = RANGES[name]
+  let stageLabel = name.toUpperCase()
 
   if (name === 'jornada') {
-    const progress = (tick % WORKDAY_TICKS) / WORKDAY_TICKS
+    const period = cycleTicks || DEFAULT_CYCLE_TICKS
+    const progress = (tick % period) / period
     const segment = WORKDAY.find((s) => progress <= s.until) ?? WORKDAY[WORKDAY.length - 1]
     ranges = RANGES[segment.scenario]
+    stageLabel = segment.label
   }
 
   if (!ranges) {
@@ -90,5 +96,6 @@ export function sampleScenario(name, tick, rng = Math.random) {
   // La distancia la fija el llamador según el estado de presencia; aquí se deja
   // un valor por defecto de persona sentada.
   sample.distancia = Number((45 + drift(tick, 8)).toFixed(1))
+  sample._stage = stageLabel
   return sample
 }
