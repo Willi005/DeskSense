@@ -27,7 +27,7 @@ export default function ModelSelector({ className = '', block = false }) {
     <div ref={ref} className={`relative ${block ? 'w-full' : ''} ${className}`}>
       <button
         onClick={() => setOpen((o) => !o)}
-        className={`no-drag flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 font-medium text-white/85 transition-colors hover:bg-white/10 ${
+        className={`no-drag flex items-center gap-2 rounded-sm border border-white/10 bg-white/5 font-medium text-white/85 transition-colors hover:bg-white/10 ${
           block ? 'w-full justify-between px-3.5 py-2.5 text-sm' : 'px-3 py-1.5 text-xs'
         }`}
       >
@@ -43,7 +43,7 @@ export default function ModelSelector({ className = '', block = false }) {
 
       {open && (
         <div
-          className={`absolute z-50 mt-2 overflow-hidden rounded-2xl border border-white/10 bg-[#0d111c]/95 p-1.5 shadow-glass-lg backdrop-blur-2xl animate-fade-in ${
+          className={`absolute z-50 mt-2 overflow-hidden rounded-sm border border-white/10 bg-[#0d111c]/95 p-1.5 shadow-glass-lg backdrop-blur-2xl animate-fade-in ${
             block ? 'left-0 right-0' : 'right-0 w-64'
           }`}
         >
@@ -57,11 +57,11 @@ export default function ModelSelector({ className = '', block = false }) {
                   update({ aiModelId: m.id })
                   setOpen(false)
                 }}
-                className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${
+                className={`flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left transition-colors ${
                   selected ? 'bg-white/10' : 'hover:bg-white/[0.06]'
                 }`}
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/15">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-accent/15">
                   <Icon name="bot" className="h-3.5 w-3.5 text-accent-soft" />
                 </span>
                 <span className="min-w-0 flex-1">

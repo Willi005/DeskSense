@@ -6,11 +6,11 @@ import { memo } from 'react'
  */
 function StatusBadge({ level, label }) {
   const text = label ?? level?.label ?? ''
-  const color = level?.color || '#FF6E00'
+  const color = level?.color || '#FFFFFF'
 
   return (
     <span
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-[#101114] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border bg-[#101114] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider"
       style={{
         color,
         borderColor: `${color}40`,

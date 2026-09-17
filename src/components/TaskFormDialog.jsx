@@ -4,7 +4,7 @@ import { PRIORITY_LABELS, COMPLEXITY_LABELS, toDateKey } from '../lib/tasks'
 // Mismas clases que `inputCls` de Settings.jsx, para que los controles del
 // diálogo no desentonen con el resto de la aplicación.
 const FIELD =
-  'w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white/90 placeholder-white/30 outline-none transition-colors focus:border-accent/60'
+  'w-full rounded-sm border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white/90 placeholder-white/30 outline-none transition-colors focus:border-accent/60'
 
 export default function TaskFormDialog({ task, onSave, onClose }) {
   const dialogRef = useRef(null)
@@ -84,7 +84,7 @@ export default function TaskFormDialog({ task, onSave, onClose }) {
         ref={dialogRef}
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="glass w-full max-w-md space-y-4 rounded-3xl p-6"
+        className="glass w-full max-w-md space-y-4 rounded-sm p-6"
       >
         <h2 className="text-lg font-semibold text-white">
           {task ? 'Editar tarea' : 'Nueva tarea'}
@@ -153,14 +153,14 @@ export default function TaskFormDialog({ task, onSave, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl px-4 py-2 text-sm text-white/60 transition-colors hover:text-white/90"
+            className="rounded-sm px-4 py-2 text-sm text-white/60 transition-colors hover:text-white/90"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={!form.title.trim()}
-            className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-accent-deep active:scale-[0.99] disabled:opacity-40"
+            className="rounded-sm bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-accent-deep active:scale-[0.99] disabled:opacity-40"
           >
             Guardar
           </button>

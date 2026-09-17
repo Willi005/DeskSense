@@ -79,7 +79,7 @@ function ReportSummary({ report }) {
             return (
               <span
                 key={lvlKey}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.05] bg-[#0F1013] px-2.5 py-1 font-mono text-xs text-white/70"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-white/[0.05] bg-[#0F1013] px-2.5 py-1 font-mono text-xs text-white/70"
               >
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: lvl.color }} />
                 <span>{lvl.label}: {count}</span>

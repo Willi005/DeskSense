@@ -8,7 +8,7 @@ export default function AppBackground() {
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#000000]">
       {/* Trazas vectoriales de PCB impreso sutiles */}
       <svg
-        className="absolute inset-0 h-full w-full opacity-[0.035]"
+        className="absolute inset-0 h-full w-full opacity-[0.02]"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -30,14 +30,6 @@ export default function AppBackground() {
         </defs>
         <rect width="100%" height="100%" fill="url(#pcb-grid)" />
       </svg>
-
-      {/* Viñeta perimetral de hardware */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.85) 100%)',
-        }}
-      />
     </div>
   )
 }

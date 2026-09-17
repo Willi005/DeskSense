@@ -130,7 +130,7 @@ function GlyphRadar({ present = null, distance = null, className = '' }) {
         </div>
 
         <span
-          className="mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] tracking-wider uppercase"
+          className="mt-1.5 inline-flex items-center gap-1.5 rounded-sm px-2.5 py-0.5 font-mono text-[10px] tracking-wider uppercase"
           style={{
             backgroundColor: present ? 'rgba(229, 46, 46, 0.1)' : 'rgba(255, 255, 255, 0.03)',
             color: present ? '#FFFFFF' : '#71717A',

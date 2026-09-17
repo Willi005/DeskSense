@@ -111,7 +111,7 @@ export default function TaskComposer({ onCreate }) {
 
   return (
     <div>
-      <form onSubmit={submit} className="tactile-card flex items-center gap-2 rounded-2xl border border-white/[0.05] bg-[#141519] px-4 py-3">
+      <form onSubmit={submit} className="tactile-card flex items-center gap-2 rounded-sm border border-white/[0.05] bg-[#141519] px-4 py-3">
         <Icon name="sparkles" className="h-5 w-5 shrink-0 text-accent" />
         <input
           value={input}
@@ -125,7 +125,7 @@ export default function TaskComposer({ onCreate }) {
           onClick={toggleRecording}
           disabled={busy && !recording}
           aria-label={recording ? 'Detener grabación' : 'Dictar tarea'}
-          className={`tactile-btn flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${
+          className={`tactile-btn flex h-8 w-8 items-center justify-center rounded-sm transition-colors ${
             recording ? 'border-status-bad/50 bg-status-bad/20 text-status-bad animate-pulse' : 'text-white/50 hover:text-white'
           }`}
         >

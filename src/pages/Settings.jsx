@@ -19,7 +19,7 @@ function Field({ label, hint, children }) {
 }
 
 const inputCls =
-  'w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-white/90 placeholder-white/30 outline-none transition-colors focus:border-white/40 focus:bg-white/[0.06]'
+  'w-full rounded-sm border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-white/90 placeholder-white/30 outline-none transition-colors focus:border-white/40 focus:bg-white/[0.06]'
 
 function SecretInput({ value, onChange, placeholder }) {
   const [show, setShow] = useState(false)
@@ -159,7 +159,7 @@ export default function Settings({ onConnected }) {
 
               <div
                 onClick={() => setForm((f) => ({ ...f, alertsEnabled: f.alertsEnabled === false }))}
-                className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-sm border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
               >
                 <div className="min-w-0">
                   <p className="font-mono text-xs font-semibold text-white/85 uppercase">Alertas Automáticas</p>
@@ -175,7 +175,7 @@ export default function Settings({ onConnected }) {
 
               <div
                 onClick={() => setForm((f) => ({ ...f, focusEnabled: f.focusEnabled === false }))}
-                className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-sm border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
               >
                 <div className="min-w-0">
                   <p className="font-mono text-xs font-semibold text-white/85 uppercase">Ventanas de Concentración</p>
@@ -204,7 +204,7 @@ export default function Settings({ onConnected }) {
 
           {result && (
             <div
-              className={`flex items-start gap-2.5 rounded-xl border p-3.5 font-mono text-xs ${
+              className={`flex items-start gap-2.5 rounded-sm border p-3.5 font-mono text-xs ${
                 result.ok ? 'border-white/20 bg-white/5 text-white' : 'border-status-bad/40 bg-status-bad/10 text-status-bad'
               }`}
             >

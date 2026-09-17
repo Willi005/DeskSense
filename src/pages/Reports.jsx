@@ -130,9 +130,9 @@ export default function Reports({ onNavigate }) {
               key={p.id}
               onClick={() => setPeriod(p.id)}
               aria-pressed={period === p.id}
-              className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
+              className={`rounded-sm px-3 py-1.5 font-mono text-xs transition-all ${
                 period === p.id
-                  ? 'border border-accent/40 bg-[#0F1013] text-white shadow-tactile-well font-bold'
+                  ? 'border border-white bg-white font-bold text-black'
                   : 'tactile-btn text-white/50 hover:text-white'
               }`}
             >

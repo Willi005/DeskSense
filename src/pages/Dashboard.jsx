@@ -53,7 +53,7 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
           hover={false}
           className="mb-4 flex flex-row items-center gap-3 border-white/20 bg-[#0C0D10]/90 !p-3.5"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-white/20 bg-white/10 text-white">
             <Icon name="check" className="h-4 w-4 text-white" />
           </span>
           <p className="font-mono text-xs leading-relaxed text-white/80">
@@ -77,7 +77,7 @@ export default function Dashboard({ onOpenAssistant, onNavigate }) {
           hover={false}
           className="mb-4 flex flex-row items-center gap-3 border-white/[0.08] bg-[#0C0D10]/70 !p-3.5"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-white/10 bg-white/[0.03]">
             <Icon name="user-x" className="h-4 w-4 text-white/40" />
           </span>
           <p className="font-mono text-xs leading-relaxed text-white/50">

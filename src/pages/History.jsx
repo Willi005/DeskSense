@@ -118,7 +118,7 @@ export default function History({ onNavigate }) {
                 setCustom(false)
                 setPreset(p.id)
               }}
-              className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
+              className={`rounded-sm px-3 py-1.5 font-mono text-xs transition-all ${
                 !custom && preset === p.id
                   ? 'border border-white bg-white font-bold text-black'
                   : 'tactile-btn text-white/60 hover:text-white'
@@ -129,7 +129,7 @@ export default function History({ onNavigate }) {
           ))}
           <button
             onClick={() => setCustom(true)}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs transition-all ${
+            className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 font-mono text-xs transition-all ${
               custom
                 ? 'border border-white bg-white font-bold text-black'
                 : 'tactile-btn text-white/60 hover:text-white'
@@ -146,14 +146,14 @@ export default function History({ onNavigate }) {
               type="datetime-local"
               value={start}
               onChange={(e) => setStart(e.target.value)}
-              className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-white/85 outline-none focus:border-white/40 [color-scheme:dark]"
+              className="rounded-sm border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-white/85 outline-none focus:border-white/40 [color-scheme:dark]"
             />
             <span className="text-white/30">→</span>
             <input
               type="datetime-local"
               value={end}
               onChange={(e) => setEnd(e.target.value)}
-              className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-white/85 outline-none focus:border-white/40 [color-scheme:dark]"
+              className="rounded-sm border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-white/85 outline-none focus:border-white/40 [color-scheme:dark]"
             />
             <button
               onClick={load}
@@ -166,7 +166,7 @@ export default function History({ onNavigate }) {
       </div>
 
       {error && (
-        <div className="mb-5 flex items-center gap-2 rounded-xl border border-status-bad/30 bg-status-bad/10 p-4 font-mono text-xs text-status-bad">
+        <div className="mb-5 flex items-center gap-2 rounded-sm border border-status-bad/30 bg-status-bad/10 p-4 font-mono text-xs text-status-bad">
           <Icon name="alert" className="h-4 w-4" />
           <span>{error}</span>
         </div>

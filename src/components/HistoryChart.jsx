@@ -16,12 +16,12 @@ const CHART_COLORS = {
   axis: 'rgba(255,255,255,0.4)',
   grid: 'rgba(255,255,255,0.04)',
   axisLine: 'rgba(255,255,255,0.06)',
-  cursor: 'rgba(255,110,0,0.3)',
+  cursor: 'rgba(255,255,255,0.2)',
 }
 
 function ChartSkeleton() {
   return (
-    <div className="relative h-full overflow-hidden rounded-xl">
+    <div className="relative h-full overflow-hidden rounded-sm">
       <div className="flex h-full items-end gap-1.5 px-2 pb-2">
         {[40, 65, 50, 80, 60, 90, 55, 75, 45, 70, 85, 50].map((h, i) => (
           <div key={i} className="flex-1 rounded-sm bg-white/[0.04]" style={{ height: `${h}%` }} />
@@ -37,7 +37,7 @@ function ChartSkeleton() {
   )
 }
 
-function HistoryChart({ sensorKey, data = [], color = '#FF6E00', spanDays = 1, loading = false }) {
+function HistoryChart({ sensorKey, data = [], color = '#FFFFFF', spanDays = 1, loading = false }) {
   const sensor = SENSORS[sensorKey] || { label: sensorKey, unit: '' }
   const index = SENSOR_INDEXES[sensorKey] || '—'
   const axisTick = { fill: CHART_COLORS.axis, fontSize: 10, fontFamily: 'monospace' }
@@ -64,7 +64,7 @@ function HistoryChart({ sensorKey, data = [], color = '#FF6E00', spanDays = 1, l
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -14 }}>
-              <CartesianGrid stroke={CHART_COLORS.grid} vertical={false} />
+              <CartesianGrid stroke={CHART_COLORS.grid} vertical={false} strokeDasharray="2 4" />
               <XAxis
                 dataKey="ts"
                 tickFormatter={fmtTime}
@@ -85,9 +85,9 @@ function HistoryChart({ sensorKey, data = [], color = '#FF6E00', spanDays = 1, l
                 type="monotone"
                 dataKey="value"
                 stroke={color}
-                strokeWidth={2}
-                dot={{ r: 1.5, fill: color, strokeWidth: 0 }}
-                activeDot={{ r: 4, fill: '#FFFFFF', stroke: color, strokeWidth: 2 }}
+                strokeWidth={1.5}
+                dot={{ r: 1, fill: color, strokeWidth: 0 }}
+                activeDot={{ r: 3, fill: '#FFFFFF', stroke: color, strokeWidth: 1.5 }}
                 isAnimationActive={false}
               />
             </LineChart>

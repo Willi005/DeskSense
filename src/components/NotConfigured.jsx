@@ -11,7 +11,7 @@ export default function NotConfigured({ onConfigure, message }) {
       hover={false}
       className="mx-auto mt-12 flex max-w-lg flex-col items-center p-8 text-center"
     >
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/20">
+      <div className="flex h-14 w-14 items-center justify-center rounded-sm bg-accent/20">
         <Icon name="wifi-off" className="h-7 w-7 text-accent" />
       </div>
       <h2 className="mt-4 font-mono text-base font-bold uppercase tracking-wider text-white">

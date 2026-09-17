@@ -38,7 +38,7 @@ export default function Appearance() {
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-white">
               // SENSORES DEL PANEL
             </span>
-            <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/70">
+            <span className="rounded-sm bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/70">
               {activeCount} DE {TOGGLEABLE.length} ACTIVOS
             </span>
           </div>
@@ -47,14 +47,14 @@ export default function Appearance() {
             <button
               onClick={enableAll}
               disabled={disabled.length === 0}
-              className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+              className="rounded-sm border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
             >
               ACTIVAR TODOS
             </button>
             <button
               onClick={disableAll}
               disabled={disabled.length === TOGGLEABLE.length}
-              className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+              className="rounded-sm border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
             >
               DESACTIVAR TODOS
             </button>
@@ -79,7 +79,7 @@ export default function Appearance() {
                     toggleSensor(key)
                   }
                 }}
-                className={`group flex cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3 transition-all duration-150 ${
+                className={`group flex cursor-pointer items-center justify-between gap-4 rounded-sm border px-4 py-3 transition-all duration-150 ${
                   enabled
                     ? 'border-white/15 bg-[#0C0D10]/80 hover:border-white/30 hover:bg-[#121318]'
                     : 'border-white/[0.04] bg-white/[0.01] opacity-50 hover:opacity-75 hover:border-white/10'
@@ -88,7 +88,7 @@ export default function Appearance() {
                 {/* Lado izquierdo: Icono, nombre, valor actual y descripción */}
                 <div className="flex min-w-0 items-center gap-3.5">
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border transition-colors ${
                       enabled
                         ? 'border-white/20 bg-white/10 text-white'
                         : 'border-white/[0.05] bg-white/[0.02] text-white/30'
@@ -150,19 +150,19 @@ export default function Appearance() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
-          <div className="rounded-xl border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
+          <div className="rounded-sm border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
             <span className="text-[10px] text-white/40 uppercase tracking-wider">CHASIS</span>
             <p className="font-bold text-white">NEGRO PURO (#000000)</p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
+          <div className="rounded-sm border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
             <span className="text-[10px] text-white/40 uppercase tracking-wider">PANELES</span>
             <p className="font-bold text-white">CRISTAL AHUMADO (#0C0D10)</p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
+          <div className="rounded-sm border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
             <span className="text-[10px] text-white/40 uppercase tracking-wider">INTERFAZ GLYPH</span>
             <p className="font-bold text-white">LED BLANCO (#FFFFFF)</p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
+          <div className="rounded-sm border border-white/[0.06] bg-[#0C0D10]/50 p-3.5 space-y-1">
             <span className="text-[10px] text-white/40 uppercase tracking-wider">NOTHING RED DOT</span>
             <p className="font-bold text-nothing-red">TELEMETRÍA (#E52E2E)</p>
           </div>

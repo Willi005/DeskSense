@@ -25,7 +25,7 @@ export default function Sidebar({ current, onNavigate }) {
               key={item.id}
               onClick={() => onNavigate(item.id)}
               aria-current={active ? 'page' : undefined}
-              className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 font-mono transition-all duration-150 lg:px-3.5 ${
+              className={`group relative flex items-center gap-3 rounded-sm px-3 py-2.5 font-mono transition-all duration-150 lg:px-3.5 ${
                 active
                   ? 'border border-white/30 bg-white/10 text-white'
                   : 'tactile-btn text-white/45 hover:text-white/90'
@@ -55,7 +55,7 @@ export default function Sidebar({ current, onNavigate }) {
       </nav>
 
       {/* Módulo de microcontrolador minimalista Nothing OS */}
-      <div className="relative mt-auto hidden rounded-xl border border-white/10 bg-[#0C0D10]/80 p-3 font-mono backdrop-blur-md lg:block overflow-hidden">
+      <div className="relative mt-auto hidden rounded-sm border border-white/10 bg-[#0C0D10]/80 p-3 font-mono backdrop-blur-md lg:block overflow-hidden">
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-1.5 text-[10px] font-bold text-white">
             <span className="h-1.5 w-1.5 rounded-full bg-white led-glow-glyph animate-pulse" />

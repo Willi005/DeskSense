@@ -13,11 +13,11 @@ function TaskItem({ task, onToggle, onEdit, onRemove }) {
   const pColor = PRIORITY_COLORS[task.priority] || '#64748B'
 
   return (
-    <li className="tactile-card flex items-center gap-3.5 rounded-2xl border border-white/[0.04] bg-[#141519] px-4 py-3 transition-all hover:border-white/[0.08]">
+    <li className="tactile-card flex items-center gap-3.5 rounded-sm border border-white/[0.04] bg-[#141519] px-4 py-3 transition-all hover:border-white/[0.08]">
       <button
         onClick={() => onToggle(task.id)}
         aria-label={done ? 'Marcar como pendiente' : 'Marcar como completada'}
-        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-all ${
+        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-sm border transition-all ${
           done
             ? 'border-status-good/60 bg-[#101A15] shadow-[0_0_8px_rgba(16,185,129,0.35)]'
             : 'border-white/15 bg-[#0F1013] hover:border-white/35'
@@ -55,14 +55,14 @@ function TaskItem({ task, onToggle, onEdit, onRemove }) {
       <button
         onClick={() => onEdit(task)}
         aria-label="Editar tarea"
-        className="tactile-btn rounded-lg p-1.5 text-white/40 hover:text-white"
+        className="tactile-btn rounded-sm p-1.5 text-white/40 hover:text-white"
       >
         <Icon name="settings" className="h-3.5 w-3.5" />
       </button>
       <button
         onClick={() => onRemove(task.id)}
         aria-label="Eliminar tarea"
-        className="tactile-btn rounded-lg p-1.5 text-white/40 hover:text-status-bad"
+        className="tactile-btn rounded-sm p-1.5 text-white/40 hover:text-status-bad"
       >
         <Icon name="trash" className="h-3.5 w-3.5" />
       </button>

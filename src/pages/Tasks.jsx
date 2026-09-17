@@ -72,7 +72,7 @@ export default function Tasks() {
       )}
 
       {!tasks.length && (
-        <p className="glass rounded-2xl px-5 py-8 text-center text-sm text-white/45">
+        <p className="glass rounded-sm px-5 py-8 text-center text-sm text-white/45">
           Todavía no hay tareas. Describe una arriba y el asistente la ordenará por ti.
         </p>
       )}

@@ -22,7 +22,7 @@ function Toast({ alert, onDismiss, onOpenAssistant }) {
     <GlassCard className="pointer-events-auto relative w-80 overflow-hidden p-4 shadow-glass-lg animate-fade-in">
       <div className="flex items-start gap-3">
         <span
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm"
           style={{ backgroundColor: `${color}1F` }}
         >
           <Icon name={sensor.icon} className="h-[18px] w-[18px]" style={{ color }} />

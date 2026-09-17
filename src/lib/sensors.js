@@ -15,7 +15,7 @@
 export const LEVELS = {
   good: { id: 'good', label: 'Bueno', color: '#FFFFFF', light: '#FFFFFF', text: 'text-white' },
   moderate: { id: 'moderate', label: 'Moderado', color: '#FACC15', light: '#CA8A04', text: 'text-yellow-400' },
-  bad: { id: 'bad', label: 'Malo', color: '#EF4444', light: '#DC2626', text: 'text-red-400' },
+  bad: { id: 'bad', label: 'Malo', color: '#E52E2E', light: '#DC2626', text: 'text-red-400' },
   severe: { id: 'severe', label: 'Crítico', color: '#DC2626', light: '#991B1B', text: 'text-red-500' },
   unknown: { id: 'unknown', label: 'Sin datos', color: '#71717A', light: '#52525B', text: 'text-zinc-500' },
 }

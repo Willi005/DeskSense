@@ -3,7 +3,7 @@ export default function ChartTooltip({ active, payload, label, unit = '', labelF
   if (!active || !payload || !payload.length) return null
   const ts = payload[0]?.payload?.ts ?? label
   return (
-    <div className="rounded-xl border border-white/15 bg-[#0d111c]/85 px-3 py-2 text-xs shadow-glass backdrop-blur-xl">
+    <div className="rounded-sm border border-white/15 bg-[#0d111c]/85 px-3 py-2 text-xs shadow-glass backdrop-blur-xl">
       <div className="mb-1 text-white/45">
         {labelFormatter ? labelFormatter(ts) : new Date(ts).toLocaleString('es-CL')}
       </div>

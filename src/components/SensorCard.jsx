@@ -3,7 +3,7 @@ import TactileCard from './TactileCard'
 import Icon from './Icon'
 import GlyphStrip from './GlyphStrip'
 import GlyphAudioVisualizer from './GlyphAudioVisualizer'
-import DotSparkline from './DotSparkline'
+import MiniChart from './MiniChart'
 import { SENSORS, classify, formatValue } from '../lib/sensors'
 
 const SENSOR_INDEXES = {
@@ -56,7 +56,7 @@ function SensorCard({
         className={`opacity-50 grayscale ${className}`}
       >
         <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-white/[0.04]">
             <Icon name="eye-off" className="h-5 w-5 text-white/30" />
           </span>
           <p className="font-mono text-[11px] tracking-wider text-white/40 uppercase">Módulo Deshabilitado</p>
@@ -108,12 +108,11 @@ function SensorCard({
               color={level.color}
               className="mb-1.5 w-full shrink-0"
             />
-            <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-              <DotSparkline
+            <div className="flex min-h-[40px] flex-1 items-center justify-center overflow-hidden">
+              <MiniChart
                 data={history}
                 color={level.color}
-                cols={large ? 48 : 30}
-                rows={large ? 10 : 7}
+                unit={sensor.unit}
               />
             </div>
           </>

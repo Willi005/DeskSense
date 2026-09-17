@@ -76,7 +76,7 @@ export default function Assistant() {
       <TactileCard
         index="05"
         title="CANAL DE INFERENCIA EN VIVO"
-        statusDot={loading ? '#FF6E00' : hasKey ? '#10B981' : '#64748B'}
+        statusDot={loading ? '#FACC15' : hasKey ? '#FFFFFF' : '#71717A'}
         statusText={loading ? 'THINKING...' : 'ONLINE'}
         hover={false}
         className="flex h-[calc(100vh-185px)] flex-col !p-0"
@@ -95,7 +95,7 @@ export default function Assistant() {
         <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5" data-selectable>
           {messages.length === 0 && (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/20">
+              <span className="flex h-14 w-14 items-center justify-center rounded-sm bg-accent/20">
                 <Icon name="sparkles" className="h-7 w-7 text-accent" />
               </span>
               <h3 className="mt-4 font-mono text-sm font-bold uppercase tracking-wider text-white">
@@ -110,7 +110,7 @@ export default function Assistant() {
                     key={s}
                     onClick={() => send(s)}
                     disabled={!hasKey}
-                    className="tactile-btn rounded-xl p-3 text-left font-mono text-xs text-white/70 hover:text-white disabled:opacity-40"
+                    className="tactile-btn rounded-sm p-3 text-left font-mono text-xs text-white/70 hover:text-white disabled:opacity-40"
                   >
                     {s}
                   </button>
@@ -122,14 +122,14 @@ export default function Assistant() {
           {messages.map((m, i) => (
             <div key={i} className={`flex gap-3 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {m.role === 'assistant' && (
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-accent/20">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-accent/20">
                   <Icon name="bot" className="h-4 w-4 text-accent" />
                 </span>
               )}
               <div
-                className={`max-w-[80%] rounded-2xl p-4 text-sm ${
+                className={`max-w-[80%] rounded-sm p-4 text-sm ${
                   m.role === 'user'
-                    ? 'border border-accent/40 bg-accent/25 text-white font-mono shadow-tactile-well'
+                    ? 'border border-white/20 bg-white/10 text-white font-mono'
                     : 'tactile-well text-white/90'
                 }`}
               >
@@ -144,10 +144,10 @@ export default function Assistant() {
 
           {loading && (
             <div className="flex gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-accent/20">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-accent/20">
                 <Icon name="bot" className="h-4 w-4 text-accent animate-pulse" />
               </span>
-              <div className="tactile-well flex items-center gap-2 rounded-2xl px-4 py-3">
+              <div className="tactile-well flex items-center gap-2 rounded-sm px-4 py-3">
                 <span className="h-2 w-2 rounded-full bg-accent animate-ping" />
                 <span className="font-mono text-xs text-accent">Procesando respuesta...</span>
               </div>
@@ -175,12 +175,12 @@ export default function Assistant() {
               rows={1}
               disabled={!hasKey || loading}
               placeholder="Escribe tu consulta o comando ambiental…"
-              className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-white/[0.08] bg-[#0F1013] px-4 py-3 font-mono text-xs text-white/90 placeholder-white/30 outline-none transition-colors focus:border-accent disabled:opacity-50"
+              className="max-h-32 min-h-[44px] flex-1 resize-none rounded-sm border border-white/[0.08] bg-[#0F1013] px-4 py-3 font-mono text-xs text-white/90 placeholder-white/30 outline-none transition-colors focus:border-accent disabled:opacity-50"
             />
             <button
               onClick={() => send()}
               disabled={!hasKey || loading || !input.trim()}
-              className="tactile-btn flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-accent/40 bg-accent text-white transition-all hover:bg-accent-deep disabled:opacity-40"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-white bg-white text-black transition-all hover:bg-white/80 disabled:opacity-30 disabled:border-white/20 disabled:bg-white/10 disabled:text-white/40"
             >
               <Icon name={loading ? 'loader' : 'send'} className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             </button>

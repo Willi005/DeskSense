@@ -62,10 +62,6 @@ export default {
           severe: '#DC2626',
         },
       },
-      borderRadius: {
-        '4xl': '2rem',
-        '5xl': '2.5rem',
-      },
       backdropBlur: {
         xs: '2px',
       },

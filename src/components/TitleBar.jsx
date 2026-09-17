@@ -6,7 +6,7 @@ const STATUS_META = {
   open: { label: 'LIVE TELEMETRY', color: '#E52E2E', dotClass: 'nothing-dot animate-pulse' },
   connecting: { label: 'CONNECTING…', color: '#FACC15', dotClass: 'animate-pulse' },
   closed: { label: 'BROKER OFFLINE', color: '#71717A', dotClass: '' },
-  error: { label: 'SYSTEM ERROR', color: '#EF4444', dotClass: '' },
+  error: { label: 'SYSTEM ERROR', color: '#E52E2E', dotClass: '' },
   idle: { label: 'STANDBY', color: '#71717A', dotClass: '' },
 }
 
@@ -14,7 +14,7 @@ function WinButton({ name, onClick, danger }) {
   return (
     <button
       onClick={onClick}
-      className={`no-drag flex h-7 w-9 items-center justify-center rounded-lg font-mono text-white/50 transition-all ${
+      className={`no-drag flex h-7 w-9 items-center justify-center rounded-sm font-mono text-white/50 transition-all ${
         danger ? 'hover:bg-red-500/80 hover:text-white' : 'hover:bg-white/10 hover:text-white'
       }`}
     >
@@ -54,7 +54,7 @@ export default function TitleBar() {
       {/* Centro/Derecha: Estado del sistema con Nothing Red Dot */}
       <div className="flex shrink-0 items-center gap-3">
         <div
-          className="no-drag flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#0C0D10] px-3 py-1 font-mono text-[11px] tracking-wider text-white/80"
+          className="no-drag flex items-center gap-2 rounded-sm border border-white/[0.08] bg-[#0C0D10] px-3 py-1 font-mono text-[11px] tracking-wider text-white/80"
           title={lastUpdate ? `Última lectura: ${new Date(lastUpdate).toLocaleString('es-CL')}` : ''}
         >
           <span
