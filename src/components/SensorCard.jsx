@@ -14,6 +14,14 @@ const SENSOR_INDEXES = {
   ruido: '06',
 }
 
+const SENSOR_SHORT_LABELS = {
+  pm25: 'PM2.5',
+  temperatura: 'TEMP',
+  humedad: 'HUMEDAD',
+  luz: 'LUZ',
+  ruido: 'RUIDO',
+}
+
 const SENSOR_RANGES = {
   temperatura: { min: 10, max: 35 },
   humedad: { min: 0, max: 100 },
@@ -62,8 +70,8 @@ function SensorCard({
   return (
     <TactileCard
       index={index}
-      title={sensor.label}
-      statusText={statusText}
+      title={SENSOR_SHORT_LABELS[sensorKey] || sensor.label}
+      statusText={large ? statusText : undefined}
       statusDot={paused ? '#64748B' : level.color}
       className={`transition-opacity duration-300 ${paused ? 'opacity-65' : ''} ${className}`}
     >

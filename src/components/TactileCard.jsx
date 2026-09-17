@@ -50,10 +50,10 @@ function TactileCard({
       </svg>
 
       {hasHeader && (
-        <div className="relative z-10 flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.05] px-7 py-2.5">
-          <div className="flex min-w-0 items-center gap-2 font-mono">
+        <div className="relative z-10 flex shrink-0 items-center justify-between gap-1.5 border-b border-white/[0.05] px-6 py-2">
+          <div className="flex min-w-0 items-center gap-1.5 font-mono">
             {index && (
-              <span className="text-[10px] font-bold tracking-widest text-white/90">
+              <span className="shrink-0 whitespace-nowrap text-[10px] font-bold tracking-wider text-white/90">
                 (DS-{index})
               </span>
             )}
@@ -63,13 +63,13 @@ function TactileCard({
               </span>
             )}
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
             {headerAction}
             {(statusText || statusDot) && (
-              <div className="flex items-center gap-1.5 font-mono text-[9px] tracking-wider uppercase text-white/55">
+              <div className="flex items-center gap-1 font-mono text-[9px] tracking-wider uppercase text-white/55 shrink-0 whitespace-nowrap">
                 {statusDot && (
                   <span
-                    className="h-1.5 w-1.5 rounded-full"
+                    className="h-1.5 w-1.5 rounded-full shrink-0"
                     style={{
                       backgroundColor: typeof statusDot === 'string' ? statusDot : '#FFFFFF',
                       boxShadow:

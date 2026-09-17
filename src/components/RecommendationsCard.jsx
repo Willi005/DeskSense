@@ -40,7 +40,7 @@ export default function RecommendationsCard({ className = '', onOpenAssistant })
   return (
     <TactileCard
       index="07"
-      title="AGENTE IA AMBIENTAL"
+      title="AGENTE IA"
       statusDot={loading ? '#FACC15' : hasKey ? '#FFFFFF' : '#71717A'}
       statusText={loading ? 'THINKING...' : hasKey ? 'ACTIVE' : 'NO API KEY'}
       className={`flex flex-col ${className}`}

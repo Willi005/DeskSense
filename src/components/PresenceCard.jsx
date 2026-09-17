@@ -10,8 +10,7 @@ function PresenceCard({ present, distance, className = '' }) {
   return (
     <TactileCard
       index="01"
-      title="RADAR GLYPH"
-      statusText={statusText}
+      title="RADAR"
       statusDot={statusColor}
       className={`relative flex flex-col justify-between ${className}`}
     >
