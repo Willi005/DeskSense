@@ -68,7 +68,7 @@ function AudioWaveform({ dbValue = 35, color = '#FFFFFF', className = '' }) {
   return (
     <div className={`flex h-full w-full flex-col justify-between font-mono ${className}`}>
       {/* 1. Regla de tiempo de audio (DAW timeline ruler superior) */}
-      <div className="relative flex h-4 w-full items-center justify-between border-b border-white/[0.08] bg-[#07080B] px-3 text-[7.5px] text-white/30 select-none">
+      <div className="relative flex h-4.5 w-full shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#07080B] px-3 text-[7.5px] text-white/30 select-none">
         <span>00:00.00</span>
         <span className="hidden sm:inline">00:02.50</span>
         <span>00:05.00</span>
@@ -89,7 +89,7 @@ function AudioWaveform({ dbValue = 35, color = '#FFFFFF', className = '' }) {
       </div>
 
       {/* 2. Pantalla principal del osciloscopio con cabezal rojo Nothing */}
-      <div className="relative flex min-h-[64px] flex-1 items-center justify-center overflow-hidden bg-[#08090C]">
+      <div className="relative flex min-h-[56px] flex-1 items-center justify-center overflow-hidden bg-[#08090C]">
         {/* Cabezal de reproducción / scanner rojo (Nothing Red Playhead) */}
         <div
           className="pointer-events-none absolute bottom-0 top-0 z-10 flex flex-col items-center"
@@ -151,7 +151,7 @@ function AudioWaveform({ dbValue = 35, color = '#FFFFFF', className = '' }) {
       </div>
 
       {/* 3. Rótulo de telemetría acústica */}
-      <div className="flex items-center justify-between border-t border-white/[0.08] bg-[#0A0B0E] px-3 py-1 text-[8px] tracking-wider text-white/40">
+      <div className="flex shrink-0 items-center justify-between border-t border-white/[0.08] bg-[#0A0B0E] px-3 py-1.5 text-[8px] tracking-wider text-white/40 select-none">
         <span>30 dB // BASE</span>
         <span className={intensity > 0.6 ? 'font-bold text-nothing-red' : intensity > 0.3 ? 'text-white/80' : 'text-white/45'}>
           {intensity > 0.65 ? 'ERRÁTICO // ACTIVO' : intensity > 0.3 ? 'OSCILACIÓN // MODERADA' : 'OSCILACIÓN // CONTINUA'}

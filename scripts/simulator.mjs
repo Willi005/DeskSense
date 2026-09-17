@@ -9,7 +9,12 @@
 // Cada tick representa 3 s x aceleracion de tiempo simulado. Con --acelerado=120
 // cada tick son 6 min, de modo que 240 ciclos cubren 24 h y 1680 cubren 7 dias.
 import { readFileSync, existsSync } from 'node:fs'
-import { sampleScenario, SCENARIO_NAMES } from './simulator/scenarios.mjs'
+import {
+  sampleScenario,
+  SCENARIO_NAMES,
+  DEFAULT_CYCLE_TICKS,
+  LONG_WORKDAY_TICKS,
+} from './simulator/scenarios.mjs'
 import { resolveDeviceToken, publish } from './simulator/device.mjs'
 
 const PUBLISH_INTERVAL_MS = 3000 // misma cadencia que el firmware
@@ -69,6 +74,13 @@ async function main() {
 
   const speed = Number(args.acelerado || 1)
   const cycles = args.ciclos ? Number(args.ciclos) : Infinity
+  const cycleTicks = args.ciclo
+    ? Number(args.ciclo)
+    : args.periodo
+    ? Number(args.periodo)
+    : speed > 1
+    ? LONG_WORKDAY_TICKS
+    : DEFAULT_CYCLE_TICKS
 
   // Un argumento no numérico produciría NaN y acabaría escribiendo `ts: null`
   // en el payload, corrompiendo la marca de tiempo sin que nada lo delate.
@@ -99,7 +111,7 @@ async function main() {
     deviceName,
   })
 
-  console.log(`Simulando "${scenario}" hacia ${host} (aceleración ×${speed}).`)
+  console.log(`Simulando "${scenario}" hacia ${host} (aceleración ×${speed}, ciclo ${cycleTicks} ticks).`)
   console.log('Ctrl+C para detener.')
 
   const presenceOf = makePresence()
@@ -117,18 +129,23 @@ async function main() {
   for (let tick = 0; tick < cycles; tick++) {
     const simulatedTs = timestampFor(tick)
     const present = presenceOf(tick)
-    const sample = sampleScenario(scenario, tick)
+    const sample = sampleScenario(scenario, tick, Math.random, cycleTicks)
+    const { _stage, ...telemetryData } = sample
 
     // Lógica anti-derroche del firmware: sin presencia solo se reporta distancia.
     const values = present
-      ? { ...sample, distancia: sample.distancia, presencia: 1 }
+      ? { ...telemetryData, distancia: sample.distancia, presencia: 1 }
       : { distancia: PRESENCE_DISTANCE_CM + 60, presencia: 0 }
 
     try {
       await publish({ host, token, ts: simulatedTs, values })
-      if (tick % 20 === 0) {
+      if (tick % 5 === 0 || tick === 0) {
         const stamp = new Date(simulatedTs).toLocaleTimeString('es-CL')
-        console.log(`[${stamp}] tick ${tick} · presencia=${present ? 'sí' : 'no'}`)
+        console.log(
+          `[${stamp}] tick ${tick} [${_stage || scenario}] · ` +
+          `ruido=${values.ruido ?? '—'}dB temp=${values.temperatura ?? '—'}°C ` +
+          `pm25=${values.pm25 ?? '—'} hum=${values.humedad ?? '—'}% pres=${present ? 'sí' : 'no'}`
+        )
       }
     } catch (err) {
       console.warn(`tick ${tick}: ${err.message}`)

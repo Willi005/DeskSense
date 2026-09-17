@@ -6,6 +6,7 @@ import MiniChart from './MiniChart'
 import LightBatteryMeter from './LightBatteryMeter'
 import AudioWaveform from './AudioWaveform'
 import TerminalThermometer from './TerminalThermometer'
+import PsychrometerGauge from './PsychrometerGauge'
 import { SENSORS, classify, formatValue } from '../lib/sensors'
 
 const SENSOR_INDEXES = {
@@ -35,6 +36,7 @@ const SENSOR_RANGES = {
 function SensorCard({
   sensorKey,
   value,
+  temperature,
   history = [],
   className = '',
   large = false,
@@ -77,6 +79,7 @@ function SensorCard({
       title={SENSOR_SHORT_LABELS[sensorKey] || sensor.label}
       statusText={large || wide ? statusText : undefined}
       statusDot={paused ? '#64748B' : level.color}
+      contentClassName="p-3 sm:p-3.5"
       className={`transition-opacity duration-300 ${paused ? 'opacity-65' : ''} ${className}`}
     >
       <div className="flex shrink-0 items-baseline justify-between gap-2" data-selectable>
@@ -101,8 +104,8 @@ function SensorCard({
 
       {/* Area visualizadora instrumental Nothing OS segun el sensor */}
       <div
-        className={`tactile-well mt-2 flex min-h-0 flex-1 flex-col justify-center overflow-hidden ${
-          sensorKey === 'ruido' ? '!p-0' : 'px-2 py-1.5'
+        className={`tactile-well mt-1.5 flex min-h-0 flex-1 flex-col justify-center overflow-hidden ${
+          sensorKey === 'ruido' ? '!p-0' : 'px-2.5 py-2'
         }`}
       >
         {sensorKey === 'luz' ? (
@@ -111,6 +114,8 @@ function SensorCard({
           <AudioWaveform dbValue={value} color={level.color} />
         ) : sensorKey === 'temperatura' ? (
           <TerminalThermometer value={value} color={level.color} />
+        ) : sensorKey === 'humedad' ? (
+          <PsychrometerGauge value={value} temperature={temperature} color={level.color} />
         ) : (
           <>
             <GlyphStrip

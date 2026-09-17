@@ -13,6 +13,7 @@ function TactileCard({
   statusText,
   hover = true,
   className = '',
+  contentClassName = '',
   headerAction,
   screws = true,
   children,
@@ -64,7 +65,7 @@ function TactileCard({
         </div>
       )}
 
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col p-5">{children}</div>
+      <div className={`relative z-10 flex min-h-0 flex-1 flex-col p-5 ${contentClassName}`}>{children}</div>
     </Tag>
   )
 }
