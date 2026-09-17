@@ -7,9 +7,9 @@ import { computeSparklineMatrix } from '../lib/dotMatrix'
  */
 function DotSparkline({
   data = [],
-  color = '#FF6E00',
-  cols = 24,
-  rows = 7,
+  color = '#FFFFFF',
+  cols = 32,
+  rows = 9,
   className = '',
 }) {
   const matrix = useMemo(
@@ -17,14 +17,12 @@ function DotSparkline({
     [data, cols, rows]
   )
 
-  // Dimensiones para la cuadrícula SVG
-  const dotRadius = 1.2
-  const gapX = 4.0
-  const gapY = 4.2
-  const paddingX = 3
-  const paddingY = 3
-  const width = paddingX * 2 + (cols - 1) * gapX
-  const height = paddingY * 2 + (rows - 1) * gapY
+  // Cuadrícula cuadrada con puntos pequeños de alta definición
+  const dotRadius = 0.95
+  const gap = 2.8
+  const padding = 2
+  const width = padding * 2 + (cols - 1) * gap
+  const height = padding * 2 + (rows - 1) * gap
 
   // Identificar el último punto activo en la columna final
   const lastCol = matrix[matrix.length - 1] || []
@@ -40,14 +38,14 @@ function DotSparkline({
     <div className={`relative flex h-full w-full items-center justify-center ${className}`}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="h-full w-full overflow-visible"
-        preserveAspectRatio="none"
+        className="h-full w-full"
+        preserveAspectRatio="xMidYMid meet"
       >
         {matrix.map((col, c) =>
           col.map((isActive, r) => {
-            const cx = paddingX + c * gapX
-            // r = 0 es la fila inferior en la matriz, por lo que en SVG se dibuja desde abajo
-            const cy = height - paddingY - r * gapY
+            const cx = padding + c * gap
+            // r = 0 es la fila inferior en la matriz, en SVG se dibuja desde abajo
+            const cy = height - padding - r * gap
             const isLatestPeak = c === matrix.length - 1 && r === lastActiveRow
 
             return (
@@ -56,18 +54,18 @@ function DotSparkline({
                   cx={cx}
                   cy={cy}
                   r={dotRadius}
-                  fill={isActive ? (isLatestPeak ? '#FFFFFF' : color) : '#25272F'}
-                  opacity={isActive ? 1 : 0.45}
-                  className={isLatestPeak ? 'led-glow-amber' : ''}
+                  fill={isActive ? (isLatestPeak ? '#FFFFFF' : color) : '#18191E'}
+                  opacity={isActive ? 1 : 0.4}
+                  className={isLatestPeak ? 'led-glow-white' : ''}
                 />
                 {/* Micro-halo para el punto en tiempo real */}
                 {isLatestPeak && (
                   <circle
                     cx={cx}
                     cy={cy}
-                    r={dotRadius * 2.2}
-                    fill={color}
-                    opacity={0.35}
+                    r={dotRadius * 2.5}
+                    fill="#FFFFFF"
+                    opacity={0.3}
                     className="animate-pulse"
                   />
                 )}

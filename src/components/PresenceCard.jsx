@@ -4,7 +4,7 @@ import PresenceDotRadar from './PresenceDotRadar'
 
 function PresenceCard({ present, distance, className = '' }) {
   const unknown = present === null || present === undefined
-  const statusColor = unknown ? '#64748B' : present ? '#10B981' : '#FF6E00'
+  const statusColor = unknown ? '#71717A' : present ? '#FFFFFF' : '#71717A'
   const statusText = unknown ? 'SIN DATOS' : present ? 'PRESENCIA' : 'LIBRE'
 
   return (

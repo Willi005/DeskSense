@@ -3,11 +3,11 @@ import { useTelemetry } from '../context/TelemetryContext'
 import logoDark from '../assets/logo-dark.svg'
 
 const STATUS_META = {
-  open: { label: 'All systems operational', color: '#FF6E00', dotClass: 'led-glow-amber animate-pulse' },
-  connecting: { label: 'Connecting to broker…', color: '#FFB300', dotClass: 'animate-pulse' },
-  closed: { label: 'Broker offline', color: '#FF5252', dotClass: '' },
-  error: { label: 'Connection error', color: '#FF5252', dotClass: '' },
-  idle: { label: 'Awaiting configuration', color: '#64748B', dotClass: '' },
+  open: { label: 'All systems operational', color: '#FFFFFF', dotClass: 'led-glow-white animate-pulse' },
+  connecting: { label: 'Connecting to broker…', color: '#FACC15', dotClass: 'animate-pulse' },
+  closed: { label: 'Broker offline', color: '#EF4444', dotClass: '' },
+  error: { label: 'Connection error', color: '#EF4444', dotClass: '' },
+  idle: { label: 'Awaiting configuration', color: '#71717A', dotClass: '' },
 }
 
 function WinButton({ name, onClick, danger }) {
@@ -29,7 +29,7 @@ export default function TitleBar() {
   const api = typeof window !== 'undefined' ? window.electronAPI : null
 
   return (
-    <header className="drag-region flex h-11 shrink-0 items-center justify-between border-b border-white/[0.05] bg-[#0E0F12]/80 px-4 backdrop-blur-md">
+    <header className="drag-region flex h-11 shrink-0 items-center justify-between border-b border-white/[0.05] bg-[#08090C]/80 px-4 backdrop-blur-md">
       {/* Lado izquierdo: Marca técnica del sistema */}
       <div className="flex min-w-0 items-center gap-2.5">
         <img
@@ -42,7 +42,7 @@ export default function TitleBar() {
           <span className="text-xs font-bold tracking-wider text-white">
             DESKSENSE
           </span>
-          <span className="text-[10px] tracking-widest text-accent">
+          <span className="text-[10px] tracking-widest text-white/50">
             // AIOT WORKSPACE
           </span>
           <span className="hidden text-[10px] text-white/30 md:inline">

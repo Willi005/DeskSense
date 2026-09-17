@@ -10,26 +10,27 @@ function PresenceDotRadar({
   className = '',
 }) {
   const unknown = present === null || present === undefined
-  const color = unknown ? '#8A93A6' : present ? '#10B981' : '#FF6E00'
+  const color = unknown ? '#71717A' : present ? '#FFFFFF' : '#52525B'
 
-  // Configuración de los 3 anillos concéntricos
+  // Configuración de 4 anillos concéntricos de alta definición
   const rings = [
-    { radius: 24, count: 16 },
-    { radius: 42, count: 28 },
-    { radius: 60, count: 40 },
+    { radius: 18, count: 20 },
+    { radius: 32, count: 32 },
+    { radius: 46, count: 44 },
+    { radius: 60, count: 56 },
   ]
-  const size = 150
+  const size = 144
   const center = size / 2
 
   return (
     <div className={`relative flex flex-col items-center justify-center ${className}`}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible">
-        {/* Anillos concéntricos de puntos */}
+        {/* Anillos concéntricos de puntos discretos */}
         {rings.map((ring, ringIdx) => (
           <g
             key={ringIdx}
             className={present ? `animate-pulse-soft` : ''}
-            style={{ animationDelay: `${ringIdx * 300}ms` }}
+            style={{ animationDelay: `${ringIdx * 250}ms` }}
           >
             {Array.from({ length: ring.count }).map((_, i) => {
               const angle = (i / ring.count) * 2 * Math.PI
@@ -42,9 +43,9 @@ function PresenceDotRadar({
                   key={i}
                   cx={cx}
                   cy={cy}
-                  r={1.4}
-                  fill={isActive ? color : '#25272F'}
-                  opacity={isActive ? 0.9 - ringIdx * 0.2 : 0.35}
+                  r={0.95}
+                  fill={isActive ? color : '#18191E'}
+                  opacity={isActive ? 0.95 - ringIdx * 0.18 : 0.35}
                 />
               )
             })}
@@ -55,22 +56,22 @@ function PresenceDotRadar({
         <circle
           cx={center}
           cy={center}
-          r={present ? 5 : 3.5}
+          r={present ? 4.5 : 2.5}
           fill={color}
-          className={present ? 'led-glow-green animate-ping' : ''}
-          opacity={present ? 0.35 : 0.5}
+          className={present ? 'led-glow-white animate-ping' : ''}
+          opacity={present ? 0.35 : 0.3}
         />
         <circle
           cx={center}
           cy={center}
-          r={3.5}
-          fill={present ? color : '#3A3D48'}
-          className={present ? 'led-glow-green' : ''}
+          r={2.5}
+          fill={present ? '#FFFFFF' : '#3F3F46'}
+          className={present ? 'led-glow-white' : ''}
         />
       </svg>
 
       {/* Lectura digital de distancia y estado */}
-      <div className="mt-3 flex flex-col items-center text-center">
+      <div className="mt-2.5 flex flex-col items-center text-center">
         <span className="font-matrix text-2xl font-bold tracking-tight text-white">
           {distance != null ? `${Math.round(distance)}` : '—'}
           <span className="ml-1 text-xs font-normal text-white/40">cm</span>
@@ -78,14 +79,17 @@ function PresenceDotRadar({
         <span
           className="mt-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-mono font-medium uppercase tracking-wider"
           style={{
-            backgroundColor: `${color}18`,
-            color: color,
-            border: `1px solid ${color}33`,
+            backgroundColor: present ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.03)',
+            color: present ? '#FFFFFF' : '#71717A',
+            border: `1px solid ${present ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.06)'}`,
           }}
         >
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ backgroundColor: color }}
+            style={{
+              backgroundColor: present ? '#FFFFFF' : '#71717A',
+              boxShadow: present ? '0 0 4px rgba(255, 255, 255, 0.8)' : 'none',
+            }}
           />
           {unknown ? 'Sin señal' : present ? 'Persona detectada' : 'Escritorio libre'}
         </span>

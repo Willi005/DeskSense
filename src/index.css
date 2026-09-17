@@ -25,7 +25,7 @@
 
   body {
     @apply font-sans text-white/90 antialiased;
-    background-color: #0D0E11;
+    background-color: #050507;
     overflow: hidden;
     user-select: none;
   }
@@ -39,13 +39,13 @@
 }
 
 @layer components {
-  /* ---- Sistema de hardware tactil mate (inspirado en DeerFlow AIoT) ---- */
+  /* ---- Sistema de hardware tactil mate estilo terminal futurista ---- */
   .tactile-card,
   .glass {
-    @apply relative rounded-3xl border border-white/[0.05] bg-[#15161A] shadow-tactile;
+    @apply relative rounded-3xl border border-white/[0.08] bg-[#0D0E11] shadow-tactile;
     background-image: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.02) 0%,
       rgba(255, 255, 255, 0) 100%
     );
   }
@@ -58,30 +58,30 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.15),
       transparent
     );
   }
 
   .tactile-card-hover,
   .glass-hover {
-    @apply transition-all duration-200 ease-out hover:bg-[#1B1C22] hover:border-white/[0.08];
+    @apply transition-all duration-200 ease-out hover:bg-[#14151A] hover:border-white/[0.12];
   }
 
   .tactile-well,
   .glass-inset {
-    @apply rounded-2xl border border-white/[0.03] bg-[#0F1013] shadow-tactile-well;
+    @apply rounded-2xl border border-white/[0.05] bg-[#060709] shadow-tactile-well;
   }
 
   .tactile-btn {
-    @apply rounded-xl border border-white/[0.05] bg-[#17181D] shadow-tactile-btn transition-all duration-150;
+    @apply rounded-xl border border-white/[0.06] bg-[#101115] shadow-tactile-btn transition-all duration-150;
   }
   .tactile-btn:hover {
-    @apply bg-[#1D1F26] border-white/[0.08];
+    @apply bg-[#17181F] border-white/[0.12];
   }
   .tactile-btn:active,
   .tactile-btn-active {
-    @apply border-accent/40 bg-[#0F1013] shadow-tactile-well text-white;
+    @apply border-white/40 bg-[#060709] shadow-tactile-well text-white;
   }
 
   /* Draggable window region for the frameless titlebar */
@@ -106,10 +106,16 @@
     font-variant-numeric: tabular-nums;
   }
   .led-glow-amber {
-    filter: drop-shadow(0 0 6px rgba(255, 110, 0, 0.65));
+    filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.75));
+  }
+  .led-glow-yellow {
+    filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.75));
+  }
+  .led-glow-red {
+    filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.8));
   }
   .led-glow-green {
-    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.65));
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
   }
   .led-glow-white {
     filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85));

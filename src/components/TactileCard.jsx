@@ -48,8 +48,8 @@ function TactileCard({
                   <span
                     className="h-1.5 w-1.5 rounded-full"
                     style={{
-                      backgroundColor: typeof statusDot === 'string' ? statusDot : '#FF6E00',
-                      boxShadow: `0 0 6px ${typeof statusDot === 'string' ? statusDot : '#FF6E00'}88`,
+                      backgroundColor: typeof statusDot === 'string' ? statusDot : '#FFFFFF',
+                      boxShadow: `0 0 6px ${typeof statusDot === 'string' ? statusDot : '#FFFFFF'}88`,
                     }}
                   />
                 )}

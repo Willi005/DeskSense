@@ -79,15 +79,15 @@ function SensorCard({
       </div>
 
       {/* Area visualizadora en matriz de puntos LED dentro de well táctil */}
-      <div className="tactile-well mt-3 flex min-h-0 flex-1 flex-col justify-center overflow-hidden p-2.5">
+      <div className="tactile-well mt-3 flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2 py-1.5">
         {sensorKey === 'ruido' ? (
           <AudioWaveVisualizer dbValue={value} color={level.color} />
         ) : (
           <DotSparkline
             data={history}
             color={level.color}
-            cols={large ? 32 : 20}
-            rows={large ? 9 : 6}
+            cols={large ? 48 : 30}
+            rows={large ? 12 : 8}
           />
         )}
       </div>

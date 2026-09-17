@@ -9,8 +9,8 @@ function DotRadialGauge({
   value,
   min = 0,
   max = 100,
-  totalDots = 36,
-  color = '#FF6E00',
+  totalDots = 48,
+  color = '#FFFFFF',
   unit = '',
   label = '',
   size = 110,
@@ -23,7 +23,7 @@ function DotRadialGauge({
 
   const radius = 42
   const center = size / 2
-  const dotRadius = 1.8
+  const dotRadius = 1.1
 
   // Empezar en -210° y terminar en 30° (arco abierto inferior de 240°)
   const startAngle = -220 * (Math.PI / 180)
@@ -44,7 +44,7 @@ function DotRadialGauge({
               cx={cx}
               cy={cy}
               r={dotRadius}
-              fill={isActive ? color : '#25272F'}
+              fill={isActive ? color : '#18191E'}
               opacity={isActive ? 1 : 0.4}
               className={isActive ? 'transition-all duration-300' : ''}
             />

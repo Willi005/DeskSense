@@ -26,33 +26,33 @@ export default function Appearance() {
         {/* Identidad de la consola */}
         <TactileCard index="01" title="ARQUITECTURA VISUAL" hover={false} className="self-start p-6">
           <div className="mb-4 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/20">
-              <Icon name="palette" className="h-5 w-5 text-accent" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
+              <Icon name="palette" className="h-5 w-5 text-white" />
             </span>
             <div>
               <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-white">
-                DeerFlow AIoT Console
+                Consola Monocroma Futurista
               </h3>
-              <p className="font-mono text-[11px] text-white/45">Cyber-física táctil con matriz de puntos LED</p>
+              <p className="font-mono text-[11px] text-white/45">Cyber-física táctil en negro sobrio y micro-LEDs</p>
             </div>
           </div>
 
           <div className="tactile-well rounded-2xl p-4 font-mono text-xs space-y-3 text-white/75">
             <div className="flex items-center justify-between border-b border-white/[0.04] pb-2">
               <span className="text-white/40">CHASIS BASE:</span>
-              <span className="text-white">GRAFITO OBSIDIANA (#0D0E11)</span>
+              <span className="text-white">NEGRO PURO (#050507)</span>
             </div>
             <div className="flex items-center justify-between border-b border-white/[0.04] pb-2">
               <span className="text-white/40">ACENTO PRIMARIO:</span>
-              <span className="text-accent font-bold">CYBER AMBER (#FF6E00)</span>
+              <span className="text-white font-bold">BLANCO NÍTIDO (#FFFFFF)</span>
             </div>
             <div className="flex items-center justify-between border-b border-white/[0.04] pb-2">
               <span className="text-white/40">VISUALIZACIÓN:</span>
-              <span className="text-status-good">RETÍCULA DE PUNTOS LED (SVG)</span>
+              <span className="text-white">RETÍCULA DE PUNTOS LED (SVG)</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-white/40">ESTILO DE SUPERFICIE:</span>
-              <span className="text-white">TACTILE MATE CON OCLUSIÓN</span>
+              <span className="text-white/40">NIVELES DE CALIDAD:</span>
+              <span className="text-white">BLANCO · AMARILLO · ROJO</span>
             </div>
           </div>
 

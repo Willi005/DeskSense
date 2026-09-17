@@ -26,30 +26,32 @@ export default {
       },
       colors: {
         white: 'rgb(var(--w, 255 255 255) / <alpha-value>)',
-        ambient: '#0D0E11',
+        ambient: '#050507',
         surface: {
-          card: '#15161A',
-          hover: '#1B1C22',
-          well: '#0F1013',
-          border: 'rgba(255, 255, 255, 0.05)',
+          card: '#0D0E11',
+          hover: '#141519',
+          well: '#060709',
+          border: 'rgba(255, 255, 255, 0.08)',
         },
         led: {
-          accent: '#FF6E00',
+          accent: '#FFFFFF',
           white: '#FFFFFF',
-          off: '#282A30',
+          yellow: '#FACC15',
+          red: '#EF4444',
+          off: '#1A1B20',
         },
-        // Acento primario ambar estilo DeerFlow / Hardware
+        // Acento monocromatico futurista
         accent: {
-          DEFAULT: '#FF6E00',
-          soft: '#FF8A33',
-          deep: '#D95A00',
+          DEFAULT: '#FFFFFF',
+          soft: '#F4F4F5',
+          deep: '#D4D4D8',
         },
-        // Semaforos ambientales LED de alto contraste
+        // Niveles de estado: Blanco (Optimo), Amarillo (Aviso), Rojo (Alarma)
         status: {
-          good: '#10B981',
-          moderate: '#FFB300',
-          bad: '#FF5252',
-          severe: '#E11D48',
+          good: '#FFFFFF',
+          moderate: '#FACC15',
+          bad: '#EF4444',
+          severe: '#DC2626',
         },
       },
       borderRadius: {

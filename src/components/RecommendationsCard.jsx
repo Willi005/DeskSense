@@ -41,7 +41,7 @@ export default function RecommendationsCard({ className = '', onOpenAssistant })
     <TactileCard
       index="07"
       title="AGENTE IA AMBIENTAL"
-      statusDot={loading ? '#FF6E00' : hasKey ? '#10B981' : '#64748B'}
+      statusDot={loading ? '#FACC15' : hasKey ? '#FFFFFF' : '#71717A'}
       statusText={loading ? 'THINKING...' : hasKey ? 'ACTIVE' : 'NO API KEY'}
       className={`flex flex-col ${className}`}
       headerAction={
@@ -50,7 +50,7 @@ export default function RecommendationsCard({ className = '', onOpenAssistant })
           disabled={loading || !hasKey || !hasData}
           className="tactile-btn flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono text-white/80 disabled:opacity-40"
         >
-          <Icon name={loading ? 'loader' : 'refresh'} className={`h-3 w-3 ${loading ? 'animate-spin text-accent' : ''}`} />
+          <Icon name={loading ? 'loader' : 'refresh'} className={`h-3 w-3 ${loading ? 'animate-spin text-white' : ''}`} />
           <span>{loading ? 'Analizando…' : 'Consultar'}</span>
         </button>
       }
@@ -86,9 +86,9 @@ export default function RecommendationsCard({ className = '', onOpenAssistant })
 
       <button
         onClick={onOpenAssistant}
-        className="tactile-btn mt-3 flex items-center justify-center gap-2 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-all hover:border-accent/40 hover:text-accent"
+        className="tactile-btn mt-3 flex items-center justify-center gap-2 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-all hover:border-white/40 hover:bg-white/[0.04]"
       >
-        <Icon name="bot" className="h-4 w-4 text-accent" />
+        <Icon name="bot" className="h-4 w-4 text-white" />
         <span>Abrir consola interactiva IA</span>
       </button>
     </TactileCard>
